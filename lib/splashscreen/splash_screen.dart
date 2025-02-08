@@ -11,6 +11,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   void initTimer(){
     Timer(Duration(milliseconds: 2800 ),() async {
+
       //TODO: if user authenticated or not
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (c)=> GetStartedScreen()));
     });
