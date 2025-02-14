@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:khud/screens/alert_screen.dart';
 import 'package:khud/screens/category_screen.dart';
+import 'package:khud/screens/dashboard_screen.dart';
 import 'package:khud/screens/home_screen.dart';
 import '../models/snackbar_model.dart';
+import '../screens/learning_screen.dart';
 
 
 class BottomNavBar extends StatefulWidget {
@@ -34,7 +36,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
   //final ValueNotifier<bool> _backPressAllowed = ValueNotifier(false);
 
   int currentIndex = 0;
-  List<Widget> pages = [const HomeScreen(), const CategoryScreen(),const AlertScreen(), const HomeScreen()
+  List<Widget> pages = [const HomeScreen(), const CategoryScreen(),const LearningScreen(),const AlertScreen(), const DashboardScreen(),
   ];
 
   @override
@@ -66,14 +68,15 @@ class _BottomNavBarState extends State<BottomNavBar> {
       ),
       bottomNavigationBar:Theme(
         data: Theme.of(context).copyWith(
-          splashColor: Color(0xFFF7E733).withAlpha(80),
+          splashColor: Color(0xFFF7E733).withAlpha(70),
 
         ),
         child:  BottomNavigationBar(items: [
           BottomNavigationBarItem(icon: Icon(currentIndex==0?Icons.home:Icons.home_outlined), label: "Home"),
           BottomNavigationBarItem(icon: Icon(currentIndex==1?Icons.dashboard_rounded:Icons.dashboard_outlined), label: "Category"),
-          BottomNavigationBarItem(icon: Icon(currentIndex==2?Icons.notifications:Icons.notifications_none), label: "Alert"),
-          BottomNavigationBarItem(icon: Icon(currentIndex==3?Icons.person_2:Icons.person_2_outlined), label: "Dashboard")
+          BottomNavigationBarItem(icon: Icon(currentIndex==2 ? Icons.add_box_sharp:Icons.add_box_outlined), label: "Create"),
+          BottomNavigationBarItem(icon: Icon(currentIndex==3?Icons.notifications:Icons.notifications_none), label: "Alert"),
+          BottomNavigationBarItem(icon: Icon(currentIndex==4?Icons.person_2:Icons.person_2_outlined), label: "Dashboard")
         ],
           type: BottomNavigationBarType.fixed,
           backgroundColor: Color(0xFF2B2D42),
@@ -86,7 +89,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
             });
           },
         ),
-      )
+      ),
     )
 
     );
