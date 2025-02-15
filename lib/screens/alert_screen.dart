@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:khud/components/alert_component.dart';
+import 'package:khud/constants/constants.dart';
 class AlertScreen extends StatefulWidget {
   const AlertScreen({super.key});
 
@@ -13,10 +14,41 @@ class _AlertScreenState extends State<AlertScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: AppBar(backgroundColor:Color(0xFFF7E739),automaticallyImplyLeading: false, centerTitle:true, title: Text("Alerts"),),
+        appBar: AppBar(
+          scrolledUnderElevation: 0,
+          elevation: 0,
+          backgroundColor:Color(0xFFF7E739),
+          automaticallyImplyLeading: false,
+          centerTitle:true,
+          title: Text("Alerts", style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: purpleColor),),),
         resizeToAvoidBottomInset: false,
         backgroundColor: Color(0xFFF7E739),
-        body: isAlerts? AlertComponent()
+        body: isAlerts? SingleChildScrollView(
+          physics: BouncingScrollPhysics(),
+            child: Column(
+          children: [
+          AlertComponent(),
+          AlertComponent(),
+          AlertComponent(),
+          AlertComponent(),
+          AlertComponent(),
+          AlertComponent(),
+          AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+            AlertComponent(),
+        ],))
             :
         Center(
           child: Padding(

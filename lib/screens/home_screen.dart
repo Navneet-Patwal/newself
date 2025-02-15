@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:khud/components/home_animation.dart';
 import 'package:khud/components/search_bar.dart';
+import 'package:khud/constants/constants.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -13,7 +14,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      backgroundColor: Color(0xFFFFDE39),
+      backgroundColor: Color(0xFFF7E739),
       body: SafeArea(
         child: Stack(
           children:[
@@ -25,7 +26,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [Text("Hi!${'\n'}Navneet Patwal",
                       style: TextStyle(
                         fontSize: 26,
-                        fontWeight: FontWeight.bold
+                        fontWeight: FontWeight.bold,
+                        color: purpleColor
                       ),),
                     ],),
                   ),
@@ -35,12 +37,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: const EdgeInsets.all(8.0),
                     child: Wrap(
                       children: [Text("How's your day going? ${'\n'}"
-                          "Let us help you keep track of your${'\n'}"
+                          "Let us help you keep track of your "
                           "progress and learn from the past"
                           ,style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 26,
-                          color: Color(0xFF2B2D42)
+                          color: purpleColor
                         ),
                       ),]
                     ),

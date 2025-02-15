@@ -1,3 +1,8 @@
+import 'dart:ui';
+
 const String appwriteProjectId = "6790f59100263570c236";
 const String appwriteDatabaseId = "";
 const String appwriteUrl = "https://cloud.appwrite.io/v1";
+const Color yellowColor = Color(0xFFFFDE39);
+const Color purpleColor = Color(0xFF2B2D42);
+const Color whiteColor = Color(0xFFF7F7F9);

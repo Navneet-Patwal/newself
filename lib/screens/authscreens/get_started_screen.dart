@@ -15,7 +15,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFFFDE39),
+      backgroundColor: Color(0xFFF7E739),
         body: Stack(
           children: [
             Center(

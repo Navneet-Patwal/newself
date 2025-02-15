@@ -20,9 +20,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: Color(0xFFFFDE39),
+      statusBarColor: Color(0xFFF7E739),
       statusBarIconBrightness: Brightness.dark,
-      systemNavigationBarColor: Color(0xFFFFDE39),
+      systemNavigationBarColor: Color(0xFFF7E739),
       systemNavigationBarIconBrightness: Brightness.dark
     ));
 
@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'New Self',
       theme: ThemeData(
-        scaffoldBackgroundColor: Color(0xFFFFDE39)
+        scaffoldBackgroundColor: Color(0xFFF7E739)
       ),
       debugShowCheckedModeBanner: false,
       home: SplashScreen(),
