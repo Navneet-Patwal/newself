@@ -11,10 +11,11 @@ class AlertComponent extends StatefulWidget {
 
 class _AlertComponentState extends State<AlertComponent> {
   late bool isOn = true;
+  final TextStyle styles = TextStyle(color: Color(0xFFF7F7F9),);
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(2.0),
+      padding: const EdgeInsets.all(4.0),
       child: InkWell(
         onTap: (){
           showModalBottomSheet(
@@ -28,8 +29,9 @@ class _AlertComponentState extends State<AlertComponent> {
                   ),
                   height: MediaQuery.of(context).size.height*0.5,
                   child: Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.all(12.0),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           children: [
@@ -38,10 +40,48 @@ class _AlertComponentState extends State<AlertComponent> {
                               icon: Icon(Icons.close_outlined,size: 40,color: Color(0xFFF7E739)))],
                         ),
                         //title,
+                       Wrap(
+                          children: [
+                            Text("This is Title", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFFF7F7F9)),),
+                          ],
+                        ),
                         //description,
-                        //set date
-                        //alert date
+                        Wrap(children: [
+                          Text("This is the description it can be long enough fo r the user so that he can "
+                              "type anything and can read it later but not big because currently i don't have money "
+                              "for database", style: styles,)
+                        ],),
+
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10.0),
+                          child: Row(
+                            children: [
+                              //set date
+                              Text("Alert created on 21-03-25", style: styles,),
+                              //alert date
+                              Spacer(),
+                              Text("Alert will notify on 22-03-25", style: styles,),
+                            ],
+                          ),
+                        ),
                         //alert time
+                        Text("Alert time is 11:02AM", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFFF7F7F9)),),
+                        Spacer(),
+                        Row(
+                          children: [
+                            Spacer(),
+                           Padding(
+                             padding: EdgeInsets.all(12.0),
+                             child: ElevatedButton(onPressed: (){
+                               Navigator.pop(context);
+                               MyBar.showSnackBar("Alert is deleted", context);
+                             },
+                               style: ElevatedButton.styleFrom(backgroundColor:Colors.yellowAccent,shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+                               child: Icon(Icons.delete, color: Color(0xFF2B2D42),size: 24,),
+                             ),
+                           )
+                          ],
+                        )
                       ],
                     ),
                   ),
@@ -52,7 +92,9 @@ class _AlertComponentState extends State<AlertComponent> {
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Container(
             width: double.infinity,
-            height: 60,
+            // height: MediaQuery.of(context).size
+            // .height*0.8,
+
             decoration: BoxDecoration(
               color: Color(0xFF2B2D42),
               borderRadius: BorderRadius.circular(5)
