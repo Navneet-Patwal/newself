@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
-class HomeAnimation extends StatefulWidget {
-  const HomeAnimation({super.key});
+class AnimationCreator extends StatefulWidget {
+  final String aniComponent;
+  const AnimationCreator({super.key, required this.aniComponent});
 
   @override
-  State<HomeAnimation> createState() => _HomeAnimationState();
+  State<AnimationCreator> createState() => _AnimationCreatorState();
 }
 
-class _HomeAnimationState extends State<HomeAnimation> with SingleTickerProviderStateMixin {
+class _AnimationCreatorState extends State<AnimationCreator> with SingleTickerProviderStateMixin {
   bool showFirstAnimation = true;
-
   @override
   void initState() {
     super.initState();
@@ -26,7 +26,8 @@ class _HomeAnimationState extends State<HomeAnimation> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    return
+    return(
+    widget.aniComponent == "home"?
       SizedBox(
         height: 300,
         width: MediaQuery.of(context).size.width*0.9,
@@ -36,10 +37,13 @@ class _HomeAnimationState extends State<HomeAnimation> with SingleTickerProvider
               'assets/home_animation_trimmed.json',
             reverse: true
           ),
-      ) ;
+      ) : SizedBox(
+      width: MediaQuery.of(context).size.width*0.9,
+      child: Lottie.asset(
+          'assets/create-animation.json'
+      ),
+    ) );
   }
-
-
 }
 
 

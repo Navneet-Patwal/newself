@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:khud/components/home_animation.dart';
+import 'package:khud/components/animation_creator.dart';
 import 'package:khud/components/search_bar.dart';
 import 'package:khud/constants/constants.dart';
 class HomeScreen extends StatefulWidget {
@@ -16,41 +16,37 @@ class _HomeScreenState extends State<HomeScreen> {
       resizeToAvoidBottomInset: false,
       backgroundColor: Color(0xFFF7E739),
       body: SafeArea(
-        child: Stack(
-          children:[
-            Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Row(
-                      children: [Text("Hi!${'\n'}Navneet Patwal",
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.bold,
-                        color: purpleColor
-                      ),),
-                    ],),
-                  ),
-                  SearchBarWidget(text:"search"),
-                  HomeAnimation(),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Wrap(
-                      children: [Text("How's your day going? ${'\n'}"
-                          "Let us help you keep track of your "
-                          "progress and learn from the past"
-                          ,style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 26,
-                          color: purpleColor
-                        ),
-                      ),]
-                    ),
-                  ),
-                ],
+        child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Row(
+                  children: [Text("Hi!${'\n'}Navneet Patwal",
+                  style: TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                    color: purpleColor
+                  ),),
+                ],),
               ),
-          ],
-        )
+              SearchBarWidget(text:"search"),
+             AnimationCreator( aniComponent: 'home',),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Wrap(
+                  children: [Text("How's your day going? ${'\n'}"
+                      "Let us help you keep track of your "
+                      "progress and learn from the past"
+                      ,style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 26,
+                      color: purpleColor
+                    ),
+                  ),]
+                ),
+              ),
+            ],
+          )
         ),
       );
   }

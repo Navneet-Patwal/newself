@@ -73,6 +73,7 @@ class _AlertComponentState extends State<AlertComponent> {
                            Padding(
                              padding: EdgeInsets.all(12.0),
                              child: ElevatedButton(onPressed: (){
+                               FocusScope.of(context).unfocus();
                                Navigator.pop(context);
                                MyBar.showSnackBar("Alert is deleted", context);
                              },
