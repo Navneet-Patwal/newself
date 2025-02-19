@@ -39,6 +39,7 @@ dependencies:
   flutter_web_auth_2:
   lottie:
   flutter_native_splash:
+  intl:
 
 dev_dependencies:
   flutter_test:
