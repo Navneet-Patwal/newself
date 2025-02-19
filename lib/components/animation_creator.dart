@@ -42,7 +42,7 @@ class _AnimationCreatorState extends State<AnimationCreator> with SingleTickerPr
       child: Lottie.asset(
           'assets/create-animation.json'
       ),
-    ) );
+          ) );
   }
 }
 

@@ -132,24 +132,25 @@ class _LearningScreenState extends State<LearningScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          scrolledUnderElevation: 0,
-          elevation: 0,
-          backgroundColor: Color(0xFFF7E739),
-          automaticallyImplyLeading: false,
-          centerTitle: true,
-          title: Text(
-            "Create Learning",
-            style: TextStyle(
-                fontWeight: FontWeight.bold, fontSize: 30, color: purpleColor),
-          ),
-        ),
-        resizeToAvoidBottomInset: false,
+    return Scaffold(
+      appBar: AppBar(
+        scrolledUnderElevation: 0,
+        elevation: 0,
         backgroundColor: Color(0xFFF7E739),
-        body: SingleChildScrollView(
-          physics: BouncingScrollPhysics(),
+        automaticallyImplyLeading: false,
+        centerTitle: true,
+        title: Text(
+          "Create Learning",
+          style: TextStyle(
+              fontWeight: FontWeight.bold, fontSize: 30, color: purpleColor),
+        ),
+      ),
+      resizeToAvoidBottomInset: false,
+      backgroundColor: Color(0xFFF7E739),
+      body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 0),
           child: Column(
             children: [
               AnimationCreator(aniComponent: 'learning'),
