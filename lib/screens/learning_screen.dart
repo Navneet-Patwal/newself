@@ -19,13 +19,50 @@ class _LearningScreenState extends State<LearningScreen> {
   final TextEditingController _dateTimeController = TextEditingController();
 
   void submitForm() {
-    if (formKey.currentState!.validate()) {
+
+    if(_dateTimeController.text.isEmpty){
+      MyBar.showSnackBar("Please select alert date and time", context);
+      return;
+    }
+
+    if (formKey.currentState!.validate() && _dateTimeController.text!="") {
       formKey.currentState!.save();
-      // Show success message
-      setState(() {
-        _dateTimeController.text="";
-        formKey.currentState!.reset();
-      });
+
+      // Confirmation before clearing the form
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            backgroundColor: purpleColor,
+            contentTextStyle: TextStyle(color: Color(0xFFF7F7F9)),
+            title: const Text("Success", style: TextStyle(color: Color(0xFFF7F7F9)),),
+            content: const Text("Submitted Successfully! Do you want to add another entry?"),
+            actions: [
+              TextButton(
+                onPressed: ()  {
+                  setState(() {
+                    formKey.currentState!.reset();
+                    _dateTimeController.clear();
+                    Navigator.pop(context);
+                  });
+                },
+                child: const Text("No",style: TextStyle(color: Color(0xFFF7F7F9))),
+              ),
+              TextButton(
+                onPressed: () {
+                  setState(() {
+                    formKey.currentState!.reset();
+                    _dateTimeController.clear();
+                    Navigator.pop(context);
+                  });
+                },
+                child: const Text("Yes",style: TextStyle(color: Color(0xFFF7F7F9)),),
+              ),
+            ],
+          );
+        },
+      );
+
       MyBar.showSnackBar("Submitted Successfully", context);
     } else {
       MyBar.showSnackBar("An error occurred", context);
@@ -33,41 +70,47 @@ class _LearningScreenState extends State<LearningScreen> {
   }
 
   // Function to show date picker
-  Future<void> _pickDate(BuildContext context) async{
+  Future<void> _pickDate(BuildContext context) async {
+    DateTime now = DateTime.now();
+
     // Step 1: Pick a Date
     DateTime? pickedDate = await showDatePicker(
       context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime.now(),
+      initialDate: now,
+      firstDate: now,
       lastDate: DateTime(2100),
     );
 
-    if (pickedDate == null || !context.mounted) return; // Ensure context is still valid
-
-    // Get the current time and add 2 minutes
-    DateTime now = DateTime.now();
-    DateTime minAllowedTime = now.add(Duration(minutes: 2));
-
-    // Convert minAllowedTime to TimeOfDay
-    TimeOfDay minTime = TimeOfDay(hour: minAllowedTime.hour, minute: minAllowedTime.minute);
+    if (pickedDate == null || !context.mounted) return; // Ensure context is valid
 
     // Step 2: Pick a Time
+    TimeOfDay initialTime = TimeOfDay.now();
+    if (pickedDate.isAfter(now)) {
+      // If a future date is selected, allow any time
+      initialTime = const TimeOfDay(hour: 8, minute: 0); // Default to 8:00 AM
+    }
+
     TimeOfDay? pickedTime = await showTimePicker(
       context: context,
-      initialTime: TimeOfDay.now(), // Default time
+      initialTime: initialTime,
     );
 
-    if (pickedTime == null || !context.mounted) return; // Ensure context is still valid
+    if (pickedTime == null || !context.mounted) return;
 
-    // Convert pickedTime & minTime to minutes for easy comparison
-    int pickedMinutes = pickedTime.hour * 60 + pickedTime.minute;
-    int minMinutes = minTime.hour * 60 + minTime.minute;
+    // Restrict time only if it's today
+    if (pickedDate.isAtSameMomentAs(DateTime(now.year, now.month, now.day))) {
+      int pickedMinutes = pickedTime.hour * 60 + pickedTime.minute;
+      int minMinutes = now.hour * 60 + now.minute + 2;
 
-    // Check if selected time is before minAllowedTime
-    if (pickedMinutes < minMinutes) {
-      // Show error message
-      MyBar.showSnackBar("Please select a time after ${minTime.format(context)}", context);
-      return; // Stop execution
+      if (pickedMinutes < minMinutes) {
+        MyBar.showSnackBar(
+            "Please select a time after ${TimeOfDay.fromDateTime(now.add(const Duration(minutes: 2))).format(context)}",
+            context);
+        setState(() {
+          _dateTimeController.clear();
+        });
+        return;
+      }
     }
 
     // Combine date and time
@@ -82,13 +125,9 @@ class _LearningScreenState extends State<LearningScreen> {
     // Format Date & Time
     String formattedDateTime = DateFormat("dd-MM-yyyy hh:mm a").format(selectedDateTime);
 
-    // Update UI safely
-    if (context.mounted) {
-      setState(() {
-        _dateTimeController.text = formattedDateTime;
-      });
-    }
-
+    setState(() {
+      _dateTimeController.text = formattedDateTime;
+    });
   }
 
   @override
