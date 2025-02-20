@@ -1,8 +1,7 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import '../constants/constants.dart';
+import 'package:khud/constants/constants.dart';
+
 class CategoryScreen extends StatefulWidget {
   const CategoryScreen({super.key});
 
@@ -11,7 +10,6 @@ class CategoryScreen extends StatefulWidget {
 }
 
 class _CategoryScreenState extends State<CategoryScreen> {
-
   final Map<String, List<String>> mistakeCategories = {
     "Cognitive Mistakes": [
       "Misunderstanding",
@@ -49,13 +47,14 @@ class _CategoryScreenState extends State<CategoryScreen> {
     ],
   };
 
-  String? selectedCategory;
-  String? selectedSubCategory;
-  final List<Color> colors = [
-    Color(0xFF2B2D42), // Dark Blue-Grey
-    Color(0xFFE86A92), // Pink-Red
-    // Color(0xFF41E2BA), // Cyan-Green
-  ];
+  final Map<String, Color> iconsColors = {
+    "Cognitive Mistakes": Color(0xFF3F51B5),
+    "Procedural Mistakes": Color(0xFF003366),
+    "Emotional Mistakes": Color(0xFFFF4F58),
+    "Social & Interpersonal Mistakes": Color(0xFF4DB6AC),
+    "Ethical & Moral Mistakes": Color(0xFF1B5E20),
+    "Learning & Growth Mistakes": Color(0xFF03A9F4),
+  };
 
   final Map<String, IconData> categoryIcons = {
     "Cognitive Mistakes": Icons.psychology,
@@ -67,6 +66,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
   };
 
   Map<String, bool> expandedState = {};
+  Set<String> selectedSubCategories = {}; // Track selected subcategories
 
   @override
   void initState() {
@@ -82,24 +82,38 @@ class _CategoryScreenState extends State<CategoryScreen> {
     });
   }
 
+  void toggleSubCategory(String subCategory) {
+    setState(() {
+      if (selectedSubCategories.contains(subCategory)) {
+        selectedSubCategories.remove(subCategory);
+      } else {
+        selectedSubCategories.add(subCategory);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        resizeToAvoidBottomInset: false,
         backgroundColor: Color(0xFFF7E739),
+        resizeToAvoidBottomInset: false,
         appBar: AppBar(
           scrolledUnderElevation: 0,
           elevation: 0,
-          backgroundColor:Color(0xFFF7E739),
+          backgroundColor: Color(0xFFF7E739),
           automaticallyImplyLeading: false,
-          centerTitle:true,
-          title: Text("Categories", style: TextStyle(fontWeight: FontWeight.bold,fontSize: 30,color: purpleColor),),),
-        body:  Padding(
+          centerTitle: true,
+          title: Text(
+            "Categories",
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30, color: purpleColor),
+          ),
+        ),
+        body: Padding(
           padding: const EdgeInsets.all(8.0),
           child: SingleChildScrollView(
             child: StaggeredGrid.count(
-              crossAxisCount: 2, // Two columns
+              crossAxisCount: 2,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
               children: mistakeCategories.keys.map((category) {
@@ -111,67 +125,38 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     padding: EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
-                      color: colors[Random().nextInt(colors.length)],
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black26,
-                          blurRadius: 8,
-                          spreadRadius: 2,
-                        )
-                      ],
+                      color: Color(0xFFF5E6C4),
                     ),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            Icon(categoryIcons[category], color: Colors.white, size: 32),
-                            SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                category,
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                            // Icon(
-                            //   isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                            //   color: Colors.white,
-                            // ),
-                          ],
+                        Icon(categoryIcons[category], color: iconsColors[category], size: 100),
+                        Text(
+                          category,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: iconsColors[category],
+                          ),
                         ),
-                        AnimatedSwitcher(
-                          duration: Duration(milliseconds: 300),
-                          child: isExpanded
-                              ? Column(
-                            key: ValueKey(category),
+                        if (isExpanded)
+                          Column(
                             children: mistakeCategories[category]!.map((sub) {
+                              bool isSelected = selectedSubCategories.contains(sub);
                               return ListTile(
                                 contentPadding: EdgeInsets.zero,
                                 title: Text(
                                   sub,
-                                  style: TextStyle(color: Colors.white70),
+                                  style: TextStyle(color: iconsColors[category]),
                                 ),
-                                leading: Icon(Icons.check_circle, color: Colors.white54),
-                                onTap: () {
-                                  setState(() {
-                                    selectedCategory = sub;
-                                  });
-
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                        content: Text("Selected: $sub"),
-                                        duration: Duration(seconds: 2)),
-                                  );
-                                },
+                                leading: Icon(
+                                  isSelected ? Icons.check_circle : Icons.check_circle_outline,
+                                  color: iconsColors[category],
+                                ),
+                                onTap: () => toggleSubCategory(sub),
                               );
                             }).toList(),
-                          )
-                              : SizedBox.shrink(),
-                        ),
+                          ),
                       ],
                     ),
                   ),
