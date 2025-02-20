@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import '../constants/constants.dart';
@@ -49,6 +51,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
   String? selectedCategory;
   String? selectedSubCategory;
+  final List<Color> colors = [
+    Color(0xFF2B2D42), // Dark Blue-Grey
+    Color(0xFFE86A92), // Pink-Red
+    // Color(0xFF41E2BA), // Cyan-Green
+  ];
 
   final Map<String, IconData> categoryIcons = {
     "Cognitive Mistakes": Icons.psychology,
@@ -104,14 +111,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     padding: EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.blue.shade300,
-                          Colors.purple.shade400,
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      color: colors[Random().nextInt(colors.length)],
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black26,
@@ -137,10 +137,10 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                 ),
                               ),
                             ),
-                            Icon(
-                              isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                              color: Colors.white,
-                            ),
+                            // Icon(
+                            //   isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                            //   color: Colors.white,
+                            // ),
                           ],
                         ),
                         AnimatedSwitcher(
