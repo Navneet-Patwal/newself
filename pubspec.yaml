@@ -39,6 +39,7 @@ dependencies:
   flutter_web_auth_2:
   lottie:
   flutter_native_splash:
+  flutter_launcher_icons:
   intl:
   flutter_staggered_grid_view:
 
