@@ -40,6 +40,8 @@ dependencies:
   lottie:
   flutter_native_splash:
   intl:
+  flutter_staggered_grid_view:
+
 
 dev_dependencies:
   flutter_test:
