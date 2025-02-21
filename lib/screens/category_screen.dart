@@ -50,19 +50,38 @@ class _CategoryScreenState extends State<CategoryScreen> {
     "Cognitive Mistakes": Color(0xFF3F51B5),
     "Procedural Mistakes": Color(0xFF003366),
     "Emotional Mistakes": Color(0xFFFF4F58),
-    "Social & Interpersonal Mistakes": Color(0xFF4DB6AC),
-    "Ethical & Moral Mistakes": Color(0xFF1B5E20),
-    "Learning & Growth Mistakes": Color(0xFF03A9F4),
+    "Social & Interpersonal Mistakes": Color(0xFF672A4E),
+    "Ethical & Moral Mistakes": Color(0xFF0B6E4F),
+    "Learning & Growth Mistakes": Color(0xFF235789),
   };
 
-  final Map<String, IconData> categoryIcons = {
-    "Cognitive Mistakes": Icons.psychology,
-    "Procedural Mistakes": Icons.settings,
-    "Emotional Mistakes": Icons.favorite,
-    "Social & Interpersonal Mistakes": Icons.group,
-    "Ethical & Moral Mistakes": Icons.balance,
-    "Learning & Growth Mistakes": Icons.school,
+  final Map<String, Map<String, IconData>> categoryIcons = {
+    "Cognitive Mistakes": {
+      "normal": Icons.lightbulb,
+      "outlined": Icons.lightbulb_outline,
+    },
+    "Procedural Mistakes": {
+      "normal": Icons.settings,
+      "outlined": Icons.settings_outlined,
+    },
+    "Emotional Mistakes": {
+      "normal": Icons.favorite,
+      "outlined": Icons.favorite_border, // Outlined version for favorite
+    },
+    "Social & Interpersonal Mistakes": {
+      "normal": Icons.group,
+      "outlined": Icons.group_outlined,
+    },
+    "Ethical & Moral Mistakes": {
+      "normal": Icons.balance,
+      "outlined": Icons.balance_outlined,
+    },
+    "Learning & Growth Mistakes": {
+      "normal": Icons.school,
+      "outlined": Icons.school_outlined,
+    },
   };
+
 
   Map<String, bool> expandedState = {};
   Set<String> selectedSubCategories = {}; // Track selected subcategories
@@ -113,8 +132,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
           child: SingleChildScrollView(
             child: StaggeredGrid.count(
               crossAxisCount: 2,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
               children: mistakeCategories.keys.map((category) {
                 bool isExpanded = expandedState[category] ?? false;
                 return GestureDetector(
@@ -124,11 +143,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     padding: EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
-                      color: Color(0xFFF5E6C4),
+                      color: Color(0xFFEDDDD4).withAlpha(125),
                     ),
                     child: Column(
                       children: [
-                        Icon(categoryIcons[category], color: iconsColors[category], size: 100),
+                        Icon(isExpanded?categoryIcons[category]!["normal"]:categoryIcons[category]!["outlined"], color: iconsColors[category], size: 100),
                         Text(
                           category,
                           textAlign: TextAlign.center,
@@ -146,7 +165,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                                 contentPadding: EdgeInsets.zero,
                                 title: Text(
                                   sub,
-                                  style: TextStyle(color: iconsColors[category]),
+                                  style: TextStyle(color: iconsColors[category], fontWeight: FontWeight.bold),
                                 ),
                                 leading: Icon(
                                   isSelected ? Icons.check_circle : Icons.check_circle_outline,
