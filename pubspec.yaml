@@ -38,21 +38,24 @@ dependencies:
   provider: ^6.1.2
   flutter_web_auth_2:
   lottie:
-  flutter_native_splash:
   flutter_launcher_icons:
   intl:
   flutter_staggered_grid_view:
+  supabase_flutter: ^2.8.4
+  flutter_lints: ^5.0.0
+  google_sign_in: ^6.2.2
 
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_native_splash:
 flutter_launcher_icons:
   ios: true
   android: true
   image_path: "assets/logo.png"
-  adaptive_icon_background: "#F7E739"
-  background: "#F7E739"
+  background: "#FFE739"
+  adaptive_icon_background: "#FFE739"
   adaptive_icon_foreground: "assets/logo.png"
   remove_alpha_ios: true
 
@@ -121,6 +124,8 @@ flutter_native_splash:
   # splash screen to a png image.  This is useful for gradients. The image will be stretch to the
   # size of the app. Only one parameter can be used, color and background_image cannot both be set.
   color: "#FFDE39"
+  android: true
+  ios: true
   #background_image: "assets/background.png"
 
   # Optional parameters are listed below.  To enable a parameter, uncomment the line by removing
@@ -128,7 +133,7 @@ flutter_native_splash:
 
   # The image parameter allows you to specify an image used in the splash screen.  It must be a
   # png file and should be sized for 4x pixel density.
-#  image: assets/logo.png
+  image: assets/background.png
 #  android_gravity: fill
 #  ios_content_mode: scaleAspectFill
 
@@ -159,6 +164,8 @@ flutter_native_splash:
   # Please visit https://developer.android.com/guide/topics/ui/splash-screen
   # Following are specific parameters for Android 12+.
   android_12:
+    ios: true
+    android: true
     # The image parameter sets the splash screen icon image.  If this parameter is not specified,
     # the app's launcher icon will be used instead.
     # Please note that the splash screen will be clipped to a circle on the center of the screen.
@@ -168,7 +175,7 @@ flutter_native_splash:
     # 768 pixels in diameter.  To fit a 1152x1152 image within a circle with a 768 diameter, simply
     # ensure that the most important design elements of your image are placed within a circular area
     # with a 768 diameter at the center of the 1152x1152 canvas.
-#    image: assets/logo.png
+    image: assets/background.png
 #    android_gravity: fill
 
     # Splash screen background color.

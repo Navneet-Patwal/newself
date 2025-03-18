@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:khud/splashscreen/splash_screen.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'database/supabase.dart';
+
+
 void main() async {
-  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
-  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-  //Any kind of logic to setup before user
-  await Future.delayed(Duration(milliseconds:100 ));
-  FlutterNativeSplash.remove();
+  await Supabase.initialize(url: supabaseUrl, anonKey: supabaseKey);
   runApp(
     const MyApp(),
   );

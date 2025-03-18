@@ -1,6 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:khud/appwrite/auth_api.dart';
+import 'package:khud/bottomNavBar/bottom_nav_bar.dart';
 import 'package:khud/screens/authscreens/get_started_screen.dart';
+
+import '../constants/constants.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -11,8 +15,14 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   void initTimer(){
     Timer(Duration(milliseconds: 2800 ),() async {
-      //TODO: if user authenticated or not
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (c)=> GetStartedScreen()));
+      await checkActivatedSession();
+      if(isLoggedIN)
+      {
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (c)=> BottomNavBar()));
+      }
+      else{
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (c)=> GetStartedScreen()));
+      }
     });
   }
 

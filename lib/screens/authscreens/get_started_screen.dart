@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-//import 'package:khud/appwrite/auth_api.dart';
+import 'package:khud/appwrite/auth_api.dart';
 import 'package:khud/bottomNavBar/bottom_nav_bar.dart';
+import 'package:khud/constants/constants.dart';
+import 'package:khud/database/supabase.dart';
 import 'package:khud/screens/authscreens/login_screen.dart';
 
 
@@ -75,9 +77,8 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                 ),
                 const SizedBox(height: 50,),
                 ElevatedButton(onPressed: () async {
-                  if(true){
+                    await getLogin();
                     Navigator.pushReplacement(context, MaterialPageRoute(builder: (c)=>BottomNavBar()));
-                  }
                 },
                   style: ElevatedButton.styleFrom(
                     shape: RoundedRectangleBorder(
