@@ -6,7 +6,7 @@ import 'database/supabase.dart';
 
 
 void main() async {
-  await Supabase.initialize(url: supabaseUrl, anonKey: supabaseKey);
+
   runApp(
     const MyApp(),
   );
@@ -24,7 +24,6 @@ class MyApp extends StatelessWidget {
       systemNavigationBarColor: Color(0xFFF7E739),
       systemNavigationBarIconBrightness: Brightness.dark
     ));
-
 
     return MaterialApp(
       title: 'New Self',
