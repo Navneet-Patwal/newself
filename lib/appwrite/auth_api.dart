@@ -32,14 +32,12 @@ Future<bool> getLogin() async {
 Future<Object> getCurrentUser() async{
   final User user = await account.get();
   if(user.$id.isNotEmpty){
-    print("user:------${user.name}");
    final  bytes = await avatar.getInitials(
       name: user.name,// optional
      width: 100,
      height: 100,
      background: '2B2D42',
     );
-   print(bytes);
    return bytes;
   }
   return "Error";
@@ -73,22 +71,40 @@ Future<bool> logOut() async {
 }
 
 
-saveMistake(title, description,alertDate) async{
+saveMistake(title, description,alertDate, selectedCategory, selectedSubCategory) async{
   try{
-    print("userId: \ntitle:$title\n descp: $description\n alertDate:$alertDate");
-    await databases.createDocument(
-      databaseId: appwriteDatabaseId,
-      collectionId: '67bbf85c003c70b74eb5',
-      documentId: ID.unique(),
-      data: {
-        'userId': "0hsdsif78wswhzxuxciu",
-        'title': title,
-        'description': description,
-        'alertDate': alertDate.toUtc().toIso8601String(),
-        'mistakeId': ID.unique()
-        // Optional
-      },
-    );
+    final User user = await account.get();
+    print("userId: ${user.$id.toString()} \ntitle:$title\n descp: $description\n alertDate:$alertDate");
+   if(user.$id.isNotEmpty){
+     await databases.createDocument(
+       databaseId: appwriteDatabaseId,
+       collectionId: appwriteMistakesCollectionId,
+       documentId: ID.unique(),
+       data: {
+         'userId': user.$id,
+         'title': title,
+         'description': description,
+         'alertDate': alertDate.toUtc().toIso8601String(),
+         'categoryId': selectedCategory,
+         'subCategoryId': selectedSubCategory,
+         'mistakeId': ID.unique()
+         // Optional
+       },
+     );
+
+     await databases.createDocument(
+         databaseId: appwriteDatabaseId,
+         collectionId: appwriteAlertCollectionId, documentId: ID.unique(),
+         data: {
+           'alertId': ID.unique(),
+           'alertDate': alertDate.toUtc().toIso8601String(),
+           'userId': user.$id,
+
+         }
+
+     );
+
+   }
   } catch (e){
     print("some error occurred $e");
     return;

@@ -42,6 +42,10 @@ class CategorySelectorState extends State<CategorySelector> {
                     selectedSubCategory = null;
                     showSubcategory = true;
                   });
+                  // Pass selected category and subcategory to parent
+                  if (selectedCategory != null && selectedSubCategory != null) {
+                    widget.onSelectionChanged(selectedCategory!, selectedSubCategory!);
+                  }
                 },
                 items: categories.keys.map((String category) {
                   return DropdownMenuItem<String>(

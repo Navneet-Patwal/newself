@@ -31,7 +31,7 @@ class _LearningScreenState extends State<LearningScreen> {
     });
   }
 
-  void submitForm() {
+  void submitForm() async {
 
     if(_dateTimeController.text.isEmpty){
       MyBar.showSnackBar("Please select alert date and time", context);
@@ -40,7 +40,7 @@ class _LearningScreenState extends State<LearningScreen> {
 
     if (formKey.currentState!.validate() && _dateTimeController.text!="") {
       formKey.currentState!.save();
-      saveMistake(title, description, alertDate);
+      await saveMistake(title, description, alertDate,selectedCategory,selectedSubCategory);
 
       // Confirmation before clearing the form
       showDialog(
@@ -283,13 +283,13 @@ class _LearningScreenState extends State<LearningScreen> {
                                   children: [
                                     Icon(
                                       Icons.upcoming,
-                                      color: yellowColor,
+                                      color: whiteColor,
                                       size: 24,
                                     ),
                                     Text(
                                       "Save",
                                       style:
-                                          TextStyle(color: Color(0xFFF7E739)),
+                                          TextStyle(color: whiteColor),
                                     )
                                   ],
                                 ),
