@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:khud/constants/constants.dart';
 import 'package:khud/models/snackbar_model.dart';
 
 class AlertComponent extends StatefulWidget {
-  const AlertComponent({super.key});
+  final String title;
+  final String description;
+  final DateTime alertDate;
+  const AlertComponent({super.key, required this.title, required this.description, required this.alertDate});
 
   @override
   State<AlertComponent> createState() => _AlertComponentState();
@@ -12,6 +16,7 @@ class AlertComponent extends StatefulWidget {
 class _AlertComponentState extends State<AlertComponent> {
   late bool isOn = true;
   final TextStyle styles = TextStyle(color: Color(0xFFF7F7F9),);
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -42,14 +47,12 @@ class _AlertComponentState extends State<AlertComponent> {
                         //title,
                        Wrap(
                           children: [
-                            Text("This is Title", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFFF7F7F9)),),
+                            Text(widget.title, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFFF7F7F9)),),
                           ],
                         ),
                         //description,
                         Wrap(children: [
-                          Text("This is the description it can be long enough fo r the user so that he can "
-                              "type anything and can read it later but not big because currently i don't have money "
-                              "for database", style: styles,)
+                          Text(widget.description, style: styles,)
                         ],),
 
                         Padding(
@@ -60,12 +63,14 @@ class _AlertComponentState extends State<AlertComponent> {
                               Text("Alert created on 21-03-25", style: styles,),
                               //alert date
                               Spacer(),
-                              Text("Alert will notify on 22-03-25", style: styles,),
+                              Text("Alert will notify on ${DateFormat('yyyy-MM-dd').format(widget.alertDate).toString()}", style: styles,),
                             ],
                           ),
                         ),
                         //alert time
-                        Text("Alert time is 11:02AM", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFFF7F7F9)),),
+                        Text("Alert time is ${ DateFormat('hh:mm a').format(
+                          widget.alertDate
+                        )}", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFFF7F7F9)),),
                         Spacer(),
                         Row(
                           children: [
@@ -115,8 +120,8 @@ class _AlertComponentState extends State<AlertComponent> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text("21",style: TextStyle(fontWeight: FontWeight.bold),),
-                        Text("FRI",style: TextStyle(fontWeight: FontWeight.bold),),
+                        Text(DateFormat('d').format(widget.alertDate).toUpperCase(),style: TextStyle(fontWeight: FontWeight.bold),),
+                        Text(DateFormat('E').format(widget.alertDate).toUpperCase(),style: TextStyle(fontWeight: FontWeight.bold),),
                       ],
                     ),
                   ),
@@ -128,8 +133,8 @@ class _AlertComponentState extends State<AlertComponent> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Exams.", style: TextStyle(color: Color(0xFFF7F7F9), fontSize: 16,fontWeight: FontWeight.bold),),
-                      Text("It happened because of that.", style: TextStyle(color: Color(0xFFF7F7F9)),)],
+                      Text( widget.title.length > 8 ? "${widget.title.substring(0, 8)}..." : widget.title, style: TextStyle(color: Color(0xFFF7F7F9), fontSize: 16,fontWeight: FontWeight.bold),),
+                      Text( widget.description.length > 16 ? "${widget.description.substring(0, 16)}..." : widget.description, style: TextStyle(color: Color(0xFFF7F7F9)),)],
                   ),
                 ),
                 Spacer(),

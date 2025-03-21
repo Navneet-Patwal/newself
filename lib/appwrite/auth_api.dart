@@ -1,7 +1,6 @@
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/enums.dart';
 import 'package:appwrite/models.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:khud/constants/constants.dart';
 
 final Client client = Client()
@@ -12,17 +11,19 @@ final Client client = Client()
 
 final account = Account(client);
 final avatar = Avatars(client);
+final databases =  Databases(client);
+
 
 
 Future<bool> getLogin() async {
   try{
     await account.createOAuth2Session(provider: OAuthProvider.google);
-    final session = await account.getSession(sessionId: "current");
+    await account.getSession(sessionId: "current");
     isLoggedIN=true;
     return true;
 
   } catch (e){
-    print("erors is ${e}");
+    print("erors is $e");
     return false;
   }
 
@@ -50,7 +51,7 @@ Future<Object> getCurrentUser() async{
 
 Future<bool> checkActivatedSession() async{
   try{
-    final session = await account.getSession(sessionId: "current");
+    await account.getSession(sessionId: "current");
     print("Activated session found:");
     isLoggedIN=true;
     return true;
@@ -68,6 +69,47 @@ Future<bool> logOut() async {
   } catch (e){
     print("failed to delete session");
     return false;
+  }
+}
+
+
+saveMistake(title, description,alertDate) async{
+  try{
+    print("userId: \ntitle:$title\n descp: $description\n alertDate:$alertDate");
+    await databases.createDocument(
+      databaseId: appwriteDatabaseId,
+      collectionId: '67bbf85c003c70b74eb5',
+      documentId: ID.unique(),
+      data: {
+        'userId': "0hsdsif78wswhzxuxciu",
+        'title': title,
+        'description': description,
+        'alertDate': alertDate.toUtc().toIso8601String(),
+        'mistakeId': ID.unique()
+        // Optional
+      },
+    );
+  } catch (e){
+    print("some error occurred $e");
+    return;
+  }
+
+}
+
+
+Future<List<Document>> getAlerts() async{
+  try {
+    DocumentList result = await databases.listDocuments(
+      databaseId: appwriteDatabaseId,
+      collectionId: "67bbf85c003c70b74eb5",
+    );
+
+    print(result.documents);
+    return result.documents;
+
+  } catch (e) {
+    print("Error fetching mistakes: $e");
+    return [];
   }
 }
 

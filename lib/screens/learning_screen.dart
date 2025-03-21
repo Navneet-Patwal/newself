@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:khud/appwrite/auth_api.dart';
 import 'package:khud/components/animation_creator.dart';
 import 'package:khud/constants/constants.dart';
 import 'package:khud/models/snackbar_model.dart';
+
+import '../components/category_selector.dart';
 class LearningScreen extends StatefulWidget {
   const LearningScreen({super.key});
 
@@ -17,6 +20,15 @@ class _LearningScreenState extends State<LearningScreen> {
   DateTime? alertCreatedDate;
   DateTime? alertDate;
   final TextEditingController _dateTimeController = TextEditingController();
+  String? selectedCategory;
+  String? selectedSubCategory;
+
+  void onCategoryChanged(String category, String subCategory) {
+    setState(() {
+      selectedCategory = category;
+      selectedSubCategory = subCategory;
+    });
+  }
 
   void submitForm() {
 
@@ -27,6 +39,7 @@ class _LearningScreenState extends State<LearningScreen> {
 
     if (formKey.currentState!.validate() && _dateTimeController.text!="") {
       formKey.currentState!.save();
+      saveMistake(title, description, alertDate);
 
       // Confirmation before clearing the form
       showDialog(
@@ -127,6 +140,7 @@ class _LearningScreenState extends State<LearningScreen> {
 
     setState(() {
       _dateTimeController.text = formattedDateTime;
+      alertDate = selectedDateTime;
     });
   }
 
@@ -218,6 +232,14 @@ class _LearningScreenState extends State<LearningScreen> {
                             onSaved: (value) => description = value,
                           ),
                         ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Column(
+                            children: [
+                              CategorySelector(onSelectionChanged: onCategoryChanged),
+                            ],
+                          ),
+                        ),
                         Container(
                           decoration: BoxDecoration(
                               border: Border.all(color: purpleColor),
@@ -240,7 +262,8 @@ class _LearningScreenState extends State<LearningScreen> {
                             style: TextStyle(color: Color(0xFFF7F7F9)),
                             readOnly: true, // Prevents manual typing
                             onTap: () =>
-                                _pickDate(context), // Opens date picker
+                                _pickDate(context),
+                            // Opens date picker
                           ),
                         ),
                         Padding(

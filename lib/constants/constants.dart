@@ -8,3 +8,12 @@ const Color purpleColor = Color(0xFF2B2D42);
 const Color whiteColor = Color(0xFFF7F7F9);
 const Color learning = Color(0xFF4DB6AC);
 bool isLoggedIN = false;
+final Map<String, List<String>> categories = {
+  "Cognitive Mistakes": ["Misunderstanding", "Assumption Error", "Lack of Attention to Details", "Overconfidence"],
+  "Procedural Mistakes": ["Skipping Mistakes", "Miscommunication", "Technical Mistakes", "Time Mismanagement"],
+  "Emotional Mistakes": ["Impulsivity", "Fear of Failure", "Overreaction", "Ignoring Feedback"],
+  "Social & Interpersonal":["Lack of Empathy", "Speaking Without Thinking","Trusting the Wrong Person", "Poor Conflict Resolution"],
+  "Ethical & Moral": ["Dishonesty", "Breaking Commitments", "Unethical Decision Making"],
+  "Learning & Growth" :["Not Asking for Help", "Resisting Change", "Not Reviewing Past Mistakes"],
+  "Others": ["Others"]
+};

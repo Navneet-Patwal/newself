@@ -1,11 +1,9 @@
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:khud/components/animation_creator.dart';
 import 'package:khud/components/search_bar.dart';
 import 'package:khud/constants/constants.dart';
 
-import '../appwrite/auth_api.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -35,15 +33,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               SearchBarWidget(text:"search"),
              AnimationCreator( aniComponent: 'home',),
-        FutureBuilder(
-            future: getCurrentUser(), // Works for both public file and private file, for private files you need to be logged in
-            builder: (context, snapshot) {
-              return snapshot.hasData && snapshot.data != null
-                  ? ClipOval(
-                  child: Image.memory(snapshot.data! as Uint8List, width: 80,height: 80,))
-                  : CircularProgressIndicator();
-            }
-        ),
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Wrap(

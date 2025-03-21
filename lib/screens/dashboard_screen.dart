@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:khud/appwrite/auth_api.dart';
 import 'package:khud/constants/constants.dart';
@@ -12,12 +13,24 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      backgroundColor: Color(0xFFF7E739),
-      body: Center(
-        child: Column(
+    return SafeArea(
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        backgroundColor: Color(0xFFF7E739),
+        body: Column(
           children: [
+            const SizedBox(
+              height: 100,
+            ),
+            FutureBuilder(
+                future: getCurrentUser(), // Works for both public file and private file, for private files you need to be logged in
+                builder: (context, snapshot) {
+                  return snapshot.hasData && snapshot.data != null
+                      ? ClipOval(
+                      child: Image.memory(snapshot.data! as Uint8List, width: 80,height: 80,))
+                      : CircularProgressIndicator();
+                }
+            ),
             Padding(
               padding: const EdgeInsets.all(20.0),
               child: Container(
