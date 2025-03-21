@@ -239,6 +239,7 @@ class _LearningScreenState extends State<LearningScreen> {
                               CategorySelector(onSelectionChanged: onCategoryChanged),
                             ],
                           ),
+
                         ),
                         Container(
                           decoration: BoxDecoration(
