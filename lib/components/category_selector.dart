@@ -15,10 +15,10 @@ class CategorySelectorState extends State<CategorySelector> {
   String? selectedSubCategory;
   bool showSubcategory = false;
 
+
   @override
   Widget build(BuildContext context) {
     return Wrap(// Prevents unnecessary scrolling
-
       children: [
         Container(
           padding: EdgeInsets.all(8),

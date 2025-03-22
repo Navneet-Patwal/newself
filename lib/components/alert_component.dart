@@ -7,7 +7,8 @@ class AlertComponent extends StatefulWidget {
   final String title;
   final String description;
   final DateTime alertDate;
-  const AlertComponent({super.key, required this.title, required this.description, required this.alertDate});
+  final DateTime createdAt;
+  const AlertComponent({super.key, required this.title, required this.description, required this.alertDate, required this.createdAt});
 
   @override
   State<AlertComponent> createState() => _AlertComponentState();
@@ -60,7 +61,7 @@ class _AlertComponentState extends State<AlertComponent> {
                           child: Row(
                             children: [
                               //set date
-                              Text("Alert created on 21-03-25", style: styles,),
+                              Text("Alert created on ${DateFormat('yyyy-MM-dd').format(widget.createdAt).toString()}", style: styles,),
                               //alert date
                               Spacer(),
                               Text("Alert will notify on ${DateFormat('yyyy-MM-dd').format(widget.alertDate).toString()}", style: styles,),

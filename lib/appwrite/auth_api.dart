@@ -71,7 +71,7 @@ Future<bool> logOut() async {
 }
 
 
-saveMistake(title, description,alertDate, selectedCategory, selectedSubCategory) async{
+ Future<bool> saveMistake(title, description,alertDate, selectedCategory, selectedSubCategory) async{
   try{
     final User user = await account.get();
     print("userId: ${user.$id.toString()} \ntitle:$title\n descp: $description\n alertDate:$alertDate");
@@ -87,27 +87,14 @@ saveMistake(title, description,alertDate, selectedCategory, selectedSubCategory)
          'alertDate': alertDate.toUtc().toIso8601String(),
          'categoryId': selectedCategory,
          'subCategoryId': selectedSubCategory,
-         'mistakeId': ID.unique()
-         // Optional
+         'mistakeId': ID.unique(),
        },
      );
-
-     await databases.createDocument(
-         databaseId: appwriteDatabaseId,
-         collectionId: appwriteAlertCollectionId, documentId: ID.unique(),
-         data: {
-           'alertId': ID.unique(),
-           'alertDate': alertDate.toUtc().toIso8601String(),
-           'userId': user.$id,
-
-         }
-
-     );
-
    }
+   return true;
   } catch (e){
     print("some error occurred $e");
-    return;
+    return false;
   }
 
 }
@@ -120,6 +107,7 @@ Future<List<Document>> getAlerts() async{
       collectionId: "67bbf85c003c70b74eb5",
     );
 
+
     print(result.documents);
     return result.documents;
 
@@ -128,4 +116,6 @@ Future<List<Document>> getAlerts() async{
     return [];
   }
 }
+
+
 

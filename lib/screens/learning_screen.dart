@@ -40,44 +40,53 @@ class _LearningScreenState extends State<LearningScreen> {
 
     if (formKey.currentState!.validate() && _dateTimeController.text!="") {
       formKey.currentState!.save();
-      await saveMistake(title, description, alertDate,selectedCategory,selectedSubCategory);
+      bool res = await saveMistake(title, description, alertDate,selectedCategory,selectedSubCategory);
+       if(res) {
+         if(!mounted) return;
+         //Confirmation before clearing the form
+         // showDialog(
+         //   context: context,
+         //   builder: (BuildContext context) {
+         //     return AlertDialog(
+         //       backgroundColor: purpleColor,
+         //       contentTextStyle: TextStyle(color: Color(0xFFF7F7F9)),
+         //       title: const Text("Success", style: TextStyle(color: Color(0xFFF7F7F9)),),
+         //       content: const Text("Submitted Successfully! Do you want to add another entry?"),
+         //       actions: [
+         //         TextButton(
+         //           onPressed: ()  {
+         //             setState(() {
+         //               formKey.currentState!.reset();
+         //               _dateTimeController.clear();
+         //               Navigator.pop(context);
+         //             });
+         //           },
+         //           child: const Text("No",style: TextStyle(color: Color(0xFFF7F7F9))),
+         //         ),
+         //         TextButton(
+         //           onPressed: () {
+         //             setState(() {
+         //               formKey.currentState!.reset();
+         //               _dateTimeController.clear();
+         //               Navigator.pop(context);
+         //             });
+         //           },
+         //           child: const Text("Yes",style: TextStyle(color: Color(0xFFF7F7F9)),),
+         //         ),
+         //       ],
+         //     );
+         //   },
+         // );
 
-      // Confirmation before clearing the form
-      showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            backgroundColor: purpleColor,
-            contentTextStyle: TextStyle(color: Color(0xFFF7F7F9)),
-            title: const Text("Success", style: TextStyle(color: Color(0xFFF7F7F9)),),
-            content: const Text("Submitted Successfully! Do you want to add another entry?"),
-            actions: [
-              TextButton(
-                onPressed: ()  {
-                  setState(() {
-                    formKey.currentState!.reset();
-                    _dateTimeController.clear();
-                    Navigator.pop(context);
-                  });
-                },
-                child: const Text("No",style: TextStyle(color: Color(0xFFF7F7F9))),
-              ),
-              TextButton(
-                onPressed: () {
-                  setState(() {
-                    formKey.currentState!.reset();
-                    _dateTimeController.clear();
-                    Navigator.pop(context);
-                  });
-                },
-                child: const Text("Yes",style: TextStyle(color: Color(0xFFF7F7F9)),),
-              ),
-            ],
-          );
-        },
-      );
+         //clear form
 
-      MyBar.showSnackBar("Submitted Successfully", context);
+         setState(() {
+           formKey.currentState!.reset();
+           _dateTimeController.clear();
+         });
+
+         MyBar.showSnackBar("Submitted Successfully", context);
+       }
     } else {
       MyBar.showSnackBar("An error occurred", context);
     }
