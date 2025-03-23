@@ -1,7 +1,10 @@
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/enums.dart';
 import 'package:appwrite/models.dart';
+import 'package:flutter/material.dart';
 import 'package:khud/constants/constants.dart';
+
+import '../models/snackbar_model.dart';
 
 final Client client = Client()
     .setEndpoint("https://cloud.appwrite.io/v1")
@@ -23,7 +26,7 @@ Future<bool> getLogin() async {
     return true;
 
   } catch (e){
-    print("erors is $e");
+    // print("errors is $e");
     return false;
   }
 
@@ -50,11 +53,11 @@ Future<Object> getCurrentUser() async{
 Future<bool> checkActivatedSession() async{
   try{
     await account.getSession(sessionId: "current");
-    print("Activated session found:");
+    //print("Activated session found:");
     isLoggedIN=true;
     return true;
   } catch (e){
-    print("Activated session not found");
+    //print("Activated session not found");
     return false;
   }
 }
@@ -65,7 +68,7 @@ Future<bool> logOut() async {
     isLoggedIN=false;
     return true;
   } catch (e){
-    print("failed to delete session");
+    //print("failed to delete session");
     return false;
   }
 }
@@ -74,7 +77,7 @@ Future<bool> logOut() async {
  Future<bool> saveMistake(title, description,alertDate, selectedCategory, selectedSubCategory) async{
   try{
     final User user = await account.get();
-    print("userId: ${user.$id.toString()} \ntitle:$title\n descp: $description\n alertDate:$alertDate");
+    // print("userId: ${user.$id.toString()} \ntitle:$title\n descp: $description\n alertDate:$alertDate");
    if(user.$id.isNotEmpty){
      await databases.createDocument(
        databaseId: appwriteDatabaseId,
@@ -93,7 +96,7 @@ Future<bool> logOut() async {
    }
    return true;
   } catch (e){
-    print("some error occurred $e");
+    // print("some error occurred $e");
     return false;
   }
 
@@ -108,12 +111,57 @@ Future<List<Document>> getAlerts() async{
     );
 
 
-    print(result.documents);
+    // print(result.documents);
     return result.documents;
 
   } catch (e) {
-    print("Error fetching mistakes: $e");
+    // print("Error fetching mistakes: $e");
     return [];
+  }
+}
+
+
+Future<bool> deleteDocument(String documentId) async {
+  print("😂id $documentId");
+  try {
+    await databases.deleteDocument(
+      databaseId: appwriteDatabaseId, // Replace with your Appwrite Database ID
+      collectionId: appwriteMistakesCollectionId, // Replace with your Appwrite Collection ID
+      documentId: documentId,
+    );
+    print("Document deleted successfully!");
+    return true;
+  } catch (e) {
+    print("Error deleting document: $e");
+    return false;
+  }
+}
+
+Future<void> confirmDelete(BuildContext context, String documentId) async {
+  bool? confirm = await showDialog(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: Text("Delete Document"),
+        content: Text("Are you sure you want to delete this document?"),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text("Cancel"),
+          ),
+          TextButton(
+            onPressed: () async {
+              Navigator.pop(context, true);
+            },
+            child: Text("Delete", style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      );
+    },
+  );
+
+  if (confirm == true) {
+    await deleteDocument(documentId);
   }
 }
 

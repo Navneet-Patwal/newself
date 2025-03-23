@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:khud/appwrite/auth_api.dart';
 import 'package:khud/constants/constants.dart';
 import 'package:khud/models/snackbar_model.dart';
 
 class AlertComponent extends StatefulWidget {
+  final String id;
   final String title;
   final String description;
   final DateTime alertDate;
   final DateTime createdAt;
-  const AlertComponent({super.key, required this.title, required this.description, required this.alertDate, required this.createdAt});
+  const AlertComponent({super.key, required this.id,required this.title, required this.description, required this.alertDate, required this.createdAt});
 
   @override
   State<AlertComponent> createState() => _AlertComponentState();
@@ -78,10 +80,13 @@ class _AlertComponentState extends State<AlertComponent> {
                             Spacer(),
                            Padding(
                              padding: EdgeInsets.all(12.0),
-                             child: ElevatedButton(onPressed: (){
+                             child: ElevatedButton(onPressed: () async {
                                FocusScope.of(context).unfocus();
                                Navigator.pop(context);
-                               MyBar.showSnackBar("Alert is deleted", context);
+                               deleteDocument(widget.id);
+                               //getAlerts();
+                                 MyBar.showSnackBar("Alert is deleted", context);
+
                              },
                                style: ElevatedButton.styleFrom(backgroundColor:Colors.yellowAccent,shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
                                child: Icon(Icons.delete, color: Color(0xFF2B2D42),size: 24,),

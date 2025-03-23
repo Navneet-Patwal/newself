@@ -184,6 +184,7 @@ class _LearningScreenState extends State<LearningScreen> {
                     padding: EdgeInsets.all(8.0),
                     child: Column(
                       children: [
+                        //title
                         Container(
                           decoration: BoxDecoration(
                               border: Border.all(color: purpleColor),
@@ -211,6 +212,7 @@ class _LearningScreenState extends State<LearningScreen> {
                             onSaved: (value) => title = value,
                           ),
                         ),
+                        //description
                         Container(
                           decoration: BoxDecoration(
                               border: Border.all(color: purpleColor),
@@ -242,6 +244,7 @@ class _LearningScreenState extends State<LearningScreen> {
                             onSaved: (value) => description = value,
                           ),
                         ),
+                        //category selector
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Column(
@@ -250,6 +253,7 @@ class _LearningScreenState extends State<LearningScreen> {
                             ],
                           ),
                         ),
+                        //alert date
                         Container(
                           decoration: BoxDecoration(
                               border: Border.all(color: purpleColor),
@@ -276,6 +280,7 @@ class _LearningScreenState extends State<LearningScreen> {
                             // Opens date picker
                           ),
                         ),
+                        //save button
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Row(
