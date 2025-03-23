@@ -122,17 +122,16 @@ Future<List<Document>> getAlerts() async{
 
 
 Future<bool> deleteDocument(String documentId) async {
-  print("😂id $documentId");
   try {
     await databases.deleteDocument(
       databaseId: appwriteDatabaseId, // Replace with your Appwrite Database ID
       collectionId: appwriteMistakesCollectionId, // Replace with your Appwrite Collection ID
       documentId: documentId,
     );
-    print("Document deleted successfully!");
+    // print("Document deleted successfully!");
     return true;
   } catch (e) {
-    print("Error deleting document: $e");
+    // print("Error deleting document: $e");
     return false;
   }
 }
@@ -152,6 +151,7 @@ Future<void> confirmDelete(BuildContext context, String documentId) async {
           TextButton(
             onPressed: () async {
               Navigator.pop(context, true);
+              MyBar.showSnackBar("Alert is deleted", context);
             },
             child: Text("Delete", style: TextStyle(color: Colors.red)),
           ),

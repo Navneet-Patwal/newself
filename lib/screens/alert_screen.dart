@@ -145,10 +145,10 @@ class _AlertScreenState extends State<AlertScreen> {
     subscription = realtime.subscribe(['databases.$appwriteDatabaseId.collections.$appwriteMistakesCollectionId.documents']);
 
     subscription.stream.listen((response) async {
-      print("📢 Real-time event received: ${response.events}");
+      //print("📢 Real-time event received: ${response.events}");
       if (response.events.any((event) =>
       event.contains('.create') || event.contains('.update') || event.contains('.delete'))) {
-        print("✅ Fetching new alerts due to: ${response.events}");
+        //print("✅ Fetching new alerts due to: ${response.events}");
         fetchInitialAlerts(); // Fetch latest alerts
       }
     });

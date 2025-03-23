@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:khud/splashscreen/splash_screen.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'database/supabase.dart';
+
 
 
 void main() async {

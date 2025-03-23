@@ -16,6 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initTimer(){
     Timer(Duration(milliseconds: 2800 ),() async {
       await checkActivatedSession();
+      if(!mounted) return;
       if(isLoggedIN)
       {
         Navigator.pushReplacement(context, MaterialPageRoute(builder: (c)=> BottomNavBar()));
