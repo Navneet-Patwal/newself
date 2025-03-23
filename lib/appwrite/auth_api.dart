@@ -105,9 +105,14 @@ Future<bool> logOut() async {
 
 Future<List<Document>> getAlerts() async{
   try {
+    final User user = await account.get();
     DocumentList result = await databases.listDocuments(
       databaseId: appwriteDatabaseId,
       collectionId: "67bbf85c003c70b74eb5",
+      queries: [
+        Query.equal("userId", user.$id), // ✅ Fetch only alerts of this user
+        //Query.orderDesc("\$createdAt"), // (Optional) Sort by latest
+      ],
     );
 
 
