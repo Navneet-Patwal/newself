@@ -5,7 +5,6 @@ import 'package:khud/splashscreen/splash_screen.dart';
 
 
 void main() async {
-
   runApp(
     const MyApp(),
   );

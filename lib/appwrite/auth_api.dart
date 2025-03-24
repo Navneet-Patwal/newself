@@ -3,7 +3,6 @@ import 'package:appwrite/enums.dart';
 import 'package:appwrite/models.dart';
 import 'package:flutter/material.dart';
 import 'package:khud/constants/constants.dart';
-
 import '../models/snackbar_model.dart';
 
 final Client client = Client()
@@ -170,5 +169,33 @@ Future<void> confirmDelete(BuildContext context, String documentId) async {
   }
 }
 
+Future<Map<String, int>> getMistakeStats() async {
+
+
+  final database = Databases(client);
+  final User user = await account.get();
+
+  try {
+    final response = await database.listDocuments(
+      databaseId: appwriteDatabaseId,
+      collectionId: appwriteMistakesCollectionId,
+      queries: [
+        Query.equal("userId", user.$id), // Fetch only user's mistakes
+      ],
+    );
+
+    Map<String, int> mistakeCounts = {};
+
+    for (var doc in response.documents) {
+      String category = doc.data["categoryId"]; // Assume mistakes have categories
+      mistakeCounts[category] = (mistakeCounts[category] ?? 0) + 1;
+    }
+
+    return mistakeCounts;
+  } catch (e) {
+    print("Error fetching stats: $e");
+    return {};
+  }
+}
 
 
