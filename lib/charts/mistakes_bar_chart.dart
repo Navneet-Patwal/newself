@@ -21,6 +21,31 @@ class _MistakesBarChartState extends State<MistakesBarChart> {
   int? selectedIndex;
   String? selectedCategory;
 
+
+
+  final Map<String, Color> _colorMap = {}; // Store assigned colors
+
+  Color _getColor(String subCategory) {
+    if (!_colorMap.containsKey(subCategory)) {
+      _colorMap[subCategory] = _generateUniqueColor(_colorMap.length);
+    }
+    return _colorMap[subCategory]!;
+  }
+
+// Pick colors optimized for yellow background
+  Color _generateUniqueColor(int index) {
+    List<Color> colors = [
+      Colors.redAccent, // Stands out well
+      Colors.deepPurple, // Strong contrast
+      Colors.teal, // Good balance with yellow
+      Colors.blueAccent, // Stands out and is readable
+      Colors.deepOrange, // Strong contrast
+      Colors.green, // A nice natural contrast
+      Colors.brown,
+    ];
+    return colors[index % colors.length]; // Rotate through colors
+  }
+
   @override
   Widget build(BuildContext context) {
     List<String> categoryNames = widget.mistakeStats.keys.toList();
@@ -40,15 +65,15 @@ class _MistakesBarChartState extends State<MistakesBarChart> {
               color: isSelected ? Colors.orangeAccent : Colors.blueAccent,
               gradient: isSelected
                   ? const LinearGradient(
-                      colors: [Colors.orange, Colors.deepOrange],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    )
+                colors: [Colors.orange, Colors.deepOrange],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              )
                   : const LinearGradient(
-                      colors: [Colors.blueAccent, Colors.lightBlue],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    ),
+                colors: [Colors.blueAccent, Colors.lightBlue],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
             ),
           ],
         ),
@@ -62,10 +87,12 @@ class _MistakesBarChartState extends State<MistakesBarChart> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.auto_graph,size: 30,color: purpleColor,),
+              Icon(Icons.auto_graph, size: 30, color: purpleColor,),
               Text(
                 " Mistake Analysis",
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: purpleColor),
+                style: TextStyle(fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: purpleColor),
               ),
             ],
           ),
@@ -90,11 +117,11 @@ class _MistakesBarChartState extends State<MistakesBarChart> {
                     sideTitles: SideTitles(showTitles: false),
                   ),
                   rightTitles:
-                      AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  AxisTitles(sideTitles: SideTitles(showTitles: false)),
                   topTitles:
-                      AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  AxisTitles(sideTitles: SideTitles(showTitles: false)),
                   bottomTitles:
-                      AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  AxisTitles(sideTitles: SideTitles(showTitles: false)),
                 ),
                 gridData: const FlGridData(show: true),
                 borderData: FlBorderData(
@@ -131,28 +158,28 @@ class _MistakesBarChartState extends State<MistakesBarChart> {
           duration: const Duration(milliseconds: 300),
           child: selectedIndex != null
               ? Stack(
-                  alignment: Alignment.center,
+            alignment: Alignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.check_circle,
-                              color: Colors.deepOrangeAccent),
-                          Text(
-                            " ${categoryNames[selectedIndex!]}",
-                            style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.blue),
-                            key: ValueKey(selectedIndex),
-                          ),
-                        ],
-                      ),
+                    const Icon(Icons.check_circle,
+                        color: Colors.deepOrangeAccent),
+                    Text(
+                      " ${categoryNames[selectedIndex!]}",
+                      style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blue),
+                      key: ValueKey(selectedIndex),
                     ),
                   ],
-                )
+                ),
+              ),
+            ],
+          )
               : const SizedBox.shrink(),
         ),
 
@@ -228,16 +255,20 @@ class _MistakesBarChartState extends State<MistakesBarChart> {
       return const SizedBox.shrink(); // If no subcategories exist, hide chart
     }
 
-    Map<String, int> subCategoryCounts = widget.subCategoryMistakeStats[category]!;
+    Map<String, int> subCategoryCounts = widget
+        .subCategoryMistakeStats[category]!;
 
-    int totalMistakes = subCategoryCounts.values.fold(0, (sum, value) => sum + value);
+    int totalMistakes = subCategoryCounts.values.fold(
+        0, (sum, value) => sum + value);
 
-    List<PieChartSectionData> pieSections = subCategoryCounts.entries.map((entry) {
+    List<PieChartSectionData> pieSections = subCategoryCounts.entries.map((
+        entry) {
       double percentage = (entry.value / totalMistakes) * 100;
 
       return PieChartSectionData(
         value: entry.value.toDouble(),
-        title: "${percentage.toStringAsFixed(1)}%", // Show percentage
+        title: "${percentage.toStringAsFixed(1)}%",
+        // Show percentage
         radius: 50,
         titleStyle: TextStyle(
           fontSize: 12,
@@ -245,7 +276,7 @@ class _MistakesBarChartState extends State<MistakesBarChart> {
           color: Colors.white,
           shadows: [
             Shadow(
-              color: Colors.black.withOpacity(0.6),
+              color: Colors.black.withAlpha(255),
               offset: Offset(1, 1),
               blurRadius: 2,
             )
@@ -261,10 +292,12 @@ class _MistakesBarChartState extends State<MistakesBarChart> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.grain_sharp,color: purpleColor, size: 30,),
+            Icon(Icons.grain_sharp, color: purpleColor, size: 30,),
             Text(
               " Breakdown of $category",
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: purpleColor),
+              style: const TextStyle(fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: purpleColor),
             ),
           ],
         ),
@@ -297,7 +330,9 @@ class _MistakesBarChartState extends State<MistakesBarChart> {
                 const SizedBox(width: 5),
                 Text(
                   entry.key,
-                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: purpleColor),
+                  style: const TextStyle(fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: purpleColor),
                 )
               ],
             );
@@ -307,16 +342,5 @@ class _MistakesBarChartState extends State<MistakesBarChart> {
     );
   }
 
-  Color _getColor(String subCategory) {
-    List<Color> colors = [
-      Colors.redAccent, // Stands out well
-      Colors.deepPurple, // Strong contrast
-      Colors.teal, // Good balance with yellow
-      Colors.blueAccent, // Stands out and is readable
-      Colors.deepOrange, // Strong contrast
-      Colors.green, // A nice natural contrast
-      Colors.brown,
-    ];
-    return colors[subCategory.hashCode % colors.length];
-  }
+
 }

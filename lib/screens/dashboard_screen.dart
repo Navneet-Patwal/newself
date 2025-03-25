@@ -1,11 +1,11 @@
 import 'dart:typed_data';
-import 'package:fl_chart/fl_chart.dart';
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:appwrite/appwrite.dart';
 import 'package:khud/appwrite/auth_api.dart';
 import 'package:khud/constants/constants.dart';
-import 'package:khud/screens/authscreens/get_started_screen.dart';
-
 import '../charts/mistakes_bar_chart.dart';
+
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -14,6 +14,49 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
+  final Realtime realtime = Realtime(client);
+  late RealtimeSubscription subscription;
+  final StreamController<Map<String, Map<String, int>>> _mistakeStatsStreamController =
+  StreamController.broadcast();
+
+  @override
+  void initState() {
+    super.initState();
+    fetchInitialMistakeStats(); // ✅ Fetch initial stats
+    _setupRealtimeListener(); // ✅ Setup real-time listener
+  }
+
+  // ✅ Fetch initial mistake stats
+  void fetchInitialMistakeStats() async {
+    Map<String, Map<String, int>> latestStats = await getMistakeStats();
+    _mistakeStatsStreamController.add(latestStats);
+  }
+
+  // ✅ Setup real-time listener for mistake stats
+  void _setupRealtimeListener() {
+    subscription = realtime.subscribe([
+      'databases.$appwriteDatabaseId.collections.$appwriteMistakesCollectionId.documents'
+    ]);
+
+    subscription.stream.listen((response) async {
+      if (response.payload.isEmpty) {
+        print("⚠️ Received null payload from Appwrite Realtime");
+        return; // Ignore and wait for valid data
+      }
+      if (response.events.any((event) =>
+      event.contains('.create') || event.contains('.update') || event.contains('.delete'))) {
+        fetchInitialMistakeStats(); // Fetch updated stats
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    subscription.close(); // ✅ Close the real-time subscription
+    _mistakeStatsStreamController.close(); // ✅ Close the stream
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -23,17 +66,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
         body: SingleChildScrollView(
           child: Column(
             children: [
-              const SizedBox(
-                height: 100,
-              ),
+              const SizedBox(height: 100),
               FutureBuilder(
-                  future: getCurrentUser(), // Works for both public file and private file, for private files you need to be logged in
-                  builder: (context, snapshot) {
-                    return snapshot.hasData && snapshot.data != null
-                        ? ClipOval(
-                        child: Image.memory(snapshot.data! as Uint8List, width: 80,height: 80,))
-                        : CircularProgressIndicator();
-                  }
+                future: getCurrentUser(),
+                builder: (context, snapshot) {
+                  return snapshot.hasData && snapshot.data != null
+                      ? ClipOval(
+                    child: Image.memory(
+                      snapshot.data! as Uint8List,
+                      width: 80,
+                      height: 80,
+                    ),
+                  )
+                      : CircularProgressIndicator();
+                },
               ),
               Padding(
                 padding: const EdgeInsets.all(20.0),
@@ -41,24 +87,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   height: 50,
                   decoration: BoxDecoration(
                       color: Color(0xFF2B2D42),
-                      borderRadius: BorderRadius.circular(25)
-                  ),
-                  width: double.infinity, // Make it as wide as the screen
+                      borderRadius: BorderRadius.circular(25)),
+                  width: double.infinity,
                   padding: EdgeInsets.symmetric(horizontal: 25),
                   child: Center(
                     child: Text(
                       "Here you can track things",
-                      style: TextStyle(fontWeight: FontWeight.bold,color: Color(0xFFF7F7F9)),
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFFF7F7F9)),
                     ),
                   ),
                 ),
               ),
-
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 15),
-                child: FutureBuilder(
-                  future: getMistakeStats(),
-                  builder: (context, AsyncSnapshot<Map<String, Map<String, int>>> snapshot) {
+                child: StreamBuilder<Map<String, Map<String, int>>>(
+                  stream: _mistakeStatsStreamController.stream,
+                  builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return const CircularProgressIndicator();
                     }
@@ -69,7 +115,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                     // Extract data
                     Map<String, Map<String, int>> mistakeData = snapshot.data!;
-                    Map<String, int> categoryCounts = { for (var entry in mistakeData.entries) entry.key: entry.value.values.fold(0, (a, b) => a + b) };
+                    Map<String, int> categoryCounts = {
+                      for (var entry in mistakeData.entries)
+                        entry.key: entry.value.values.fold(0, (a, b) => a + b)
+                    };
 
                     return MistakesBarChart(
                       mistakeStats: categoryCounts,
@@ -78,15 +127,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   },
                 ),
               ),
-
-
-              // ElevatedButton(onPressed: () async {
-              //   await logOut();
-              //   if(!isLoggedIN){
-              //     if(!context.mounted) return;
-              //     Navigator.pushReplacement(context, MaterialPageRoute(builder: (c)=> GetStartedScreen()));
-              //   }
-              // } , child: Text("logout")),
             ],
           ),
         ),

@@ -14,6 +14,7 @@ final Client client = Client()
 final account = Account(client);
 final avatar = Avatars(client);
 final databases =  Databases(client);
+final Realtime realtime = Realtime(client);
 
 
 
@@ -229,8 +230,11 @@ Future<Map<String, Map<String, int>>> getMistakeStats() async {
 
     return mistakeData;
   } catch (e) {
-    print("Error fetching mistake stats: $e");
+    //print("Error fetching mistake stats: $e");
     return {};
   }
 }
+
+
+
 

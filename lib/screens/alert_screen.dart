@@ -145,6 +145,10 @@ class _AlertScreenState extends State<AlertScreen> {
     subscription = realtime.subscribe(['databases.$appwriteDatabaseId.collections.$appwriteMistakesCollectionId.documents']);
 
     subscription.stream.listen((response) async {
+      if(response.payload.isEmpty){
+        print("⚠️ Received null payload from Appwrite Realtime");
+        return;
+      }
       //print("📢 Real-time event received: ${response.events}");
       if (response.events.any((event) =>
       event.contains('.create') || event.contains('.update') || event.contains('.delete'))) {
