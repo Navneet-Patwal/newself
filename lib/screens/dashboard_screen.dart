@@ -66,7 +66,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         body: SingleChildScrollView(
           child: Column(
             children: [
-              const SizedBox(height: 100),
+              const SizedBox(height: 10),
               FutureBuilder(
                 future: getCurrentUser(),
                 builder: (context, snapshot) {
