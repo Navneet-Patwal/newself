@@ -53,26 +53,40 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 ),
               ),
-              FutureBuilder<Map<String, int>>(
-                future: getMistakeStats(), // Fetch data
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return Center(child: CircularProgressIndicator());
-                  } else if (snapshot.hasError || snapshot.data!.isEmpty) {
-                    return Center(child: Text("No data available"));
-                  } else {
-                    return MistakesBarChart(mistakeStats: snapshot.data!);
-                  }
-                },
+
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                child: FutureBuilder(
+                  future: getMistakeStats(),
+                  builder: (context, AsyncSnapshot<Map<String, Map<String, int>>> snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const CircularProgressIndicator();
+                    }
+
+                    if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                      return const Text("No mistake data available");
+                    }
+
+                    // Extract data
+                    Map<String, Map<String, int>> mistakeData = snapshot.data!;
+                    Map<String, int> categoryCounts = { for (var entry in mistakeData.entries) entry.key: entry.value.values.fold(0, (a, b) => a + b) };
+
+                    return MistakesBarChart(
+                      mistakeStats: categoryCounts,
+                      subCategoryMistakeStats: mistakeData,
+                    );
+                  },
+                ),
               ),
 
-              ElevatedButton(onPressed: () async {
-                await logOut();
-                if(!isLoggedIN){
-                  if(!context.mounted) return;
-                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (c)=> GetStartedScreen()));
-                }
-              } , child: Text("logout")),
+
+              // ElevatedButton(onPressed: () async {
+              //   await logOut();
+              //   if(!isLoggedIN){
+              //     if(!context.mounted) return;
+              //     Navigator.pushReplacement(context, MaterialPageRoute(builder: (c)=> GetStartedScreen()));
+              //   }
+              // } , child: Text("logout")),
             ],
           ),
         ),

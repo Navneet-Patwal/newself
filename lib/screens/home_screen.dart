@@ -23,7 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Row(
-                  children: [Text("Hi!${'\n'}Navneet Patwal",
+                  children: [Text("Hi!\n$userName",
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,

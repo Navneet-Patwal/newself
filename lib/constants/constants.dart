@@ -10,7 +10,10 @@ const Color yellowColor = Color(0xFFFFDE39);
 const Color purpleColor = Color(0xFF2B2D42);
 const Color whiteColor = Color(0xFFF7F7F9);
 const Color learning = Color(0xFF4DB6AC);
+const Color turquoise = Color(0xFF41E2BA);
+const Color pinky = Color(0xFFE86A92);
 bool isLoggedIN = false;
+String userName = "";
 final Map<String, List<String>> categories = {
   "Cognitive Mistakes": ["Misunderstanding", "Assumption Error", "Lack of Attention to Details", "Overconfidence"],
   "Procedural Mistakes": ["Skipping Mistakes", "Miscommunication", "Technical Mistakes", "Time Mismanagement"],

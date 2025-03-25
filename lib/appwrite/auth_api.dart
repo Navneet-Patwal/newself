@@ -33,6 +33,7 @@ Future<bool> getLogin() async {
 
 Future<Object> getCurrentUser() async{
   final User user = await account.get();
+  userName = user.name;
   if(user.$id.isNotEmpty){
    final  bytes = await avatar.getInitials(
       name: user.name,// optional
@@ -53,6 +54,8 @@ Future<bool> checkActivatedSession() async{
   try{
     await account.getSession(sessionId: "current");
     //print("Activated session found:");
+    final User user = await account.get();
+    userName = user.name;
     isLoggedIN=true;
     return true;
   } catch (e){
@@ -169,9 +172,36 @@ Future<void> confirmDelete(BuildContext context, String documentId) async {
   }
 }
 
-Future<Map<String, int>> getMistakeStats() async {
+// Future<Map<String, int>> getMistakeStats() async {
+//
+//
+//   final database = Databases(client);
+//   final User user = await account.get();
+//
+//   try {
+//     final response = await database.listDocuments(
+//       databaseId: appwriteDatabaseId,
+//       collectionId: appwriteMistakesCollectionId,
+//       queries: [
+//         Query.equal("userId", user.$id), // Fetch only user's mistakes
+//       ],
+//     );
+//
+//     Map<String, int> mistakeCounts = {};
+//
+//     for (var doc in response.documents) {
+//       String category = doc.data["categoryId"]; // Assume mistakes have categories
+//       mistakeCounts[category] = (mistakeCounts[category] ?? 0) + 1;
+//     }
+//
+//     return mistakeCounts;
+//   } catch (e) {
+//     print("Error fetching stats: $e");
+//     return {};
+//   }
+// }
 
-
+Future<Map<String, Map<String, int>>> getMistakeStats() async {
   final database = Databases(client);
   final User user = await account.get();
 
@@ -180,22 +210,27 @@ Future<Map<String, int>> getMistakeStats() async {
       databaseId: appwriteDatabaseId,
       collectionId: appwriteMistakesCollectionId,
       queries: [
-        Query.equal("userId", user.$id), // Fetch only user's mistakes
+        Query.equal("userId", user.$id),
       ],
     );
 
-    Map<String, int> mistakeCounts = {};
+    Map<String, Map<String, int>> mistakeData = {}; // Category -> Subcategory -> Count
 
     for (var doc in response.documents) {
-      String category = doc.data["categoryId"]; // Assume mistakes have categories
-      mistakeCounts[category] = (mistakeCounts[category] ?? 0) + 1;
+      String category = doc.data["categoryId"];
+      String subCategory = doc.data["subCategoryId"]; // Ensure each mistake has a subcategory
+
+      if (!mistakeData.containsKey(category)) {
+        mistakeData[category] = {};
+      }
+
+      mistakeData[category]![subCategory] = (mistakeData[category]![subCategory] ?? 0) + 1;
     }
 
-    return mistakeCounts;
+    return mistakeData;
   } catch (e) {
-    print("Error fetching stats: $e");
+    print("Error fetching mistake stats: $e");
     return {};
   }
 }
-
 
