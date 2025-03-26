@@ -1,4 +1,4 @@
-import 'dart:ui';
+import 'package:flutter/material.dart';
 
 const String appwriteProjectId = "6790f59100263570c236";
 const String appwriteDatabaseId = "67bbf0c00010f82a30a8";
@@ -23,3 +23,13 @@ final Map<String, List<String>> categories = {
   "Learning & Growth" :["Not Asking for Help", "Resisting Change", "Not Reviewing Past Mistakes"],
   "Others": ["Others"]
 };
+
+List<Color> colorsPieChart = [
+  Colors.redAccent, // Stands out well
+  Colors.deepPurple, // Strong contrast
+  Colors.teal, // Good balance with yellow
+  Colors.blueAccent, // Stands out and is readable
+  Colors.deepOrange, // Strong contrast
+  Colors.green, // A nice natural contrast
+  Colors.brown,
+];

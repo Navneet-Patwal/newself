@@ -40,7 +40,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     subscription.stream.listen((response) async {
       if (response.payload.isEmpty) {
-        print("⚠️ Received null payload from Appwrite Realtime");
+        //print("⚠️ Received null payload from Appwrite Realtime");
         return; // Ignore and wait for valid data
       }
       if (response.events.any((event) =>

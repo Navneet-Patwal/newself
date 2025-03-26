@@ -173,34 +173,6 @@ Future<void> confirmDelete(BuildContext context, String documentId) async {
   }
 }
 
-// Future<Map<String, int>> getMistakeStats() async {
-//
-//
-//   final database = Databases(client);
-//   final User user = await account.get();
-//
-//   try {
-//     final response = await database.listDocuments(
-//       databaseId: appwriteDatabaseId,
-//       collectionId: appwriteMistakesCollectionId,
-//       queries: [
-//         Query.equal("userId", user.$id), // Fetch only user's mistakes
-//       ],
-//     );
-//
-//     Map<String, int> mistakeCounts = {};
-//
-//     for (var doc in response.documents) {
-//       String category = doc.data["categoryId"]; // Assume mistakes have categories
-//       mistakeCounts[category] = (mistakeCounts[category] ?? 0) + 1;
-//     }
-//
-//     return mistakeCounts;
-//   } catch (e) {
-//     print("Error fetching stats: $e");
-//     return {};
-//   }
-// }
 
 Future<Map<String, Map<String, int>>> getMistakeStats() async {
   final database = Databases(client);
@@ -234,6 +206,33 @@ Future<Map<String, Map<String, int>>> getMistakeStats() async {
     return {};
   }
 }
+
+Future<List<String>> getMistakesList(String category, String subCategory) async {
+  final database = Databases(client);
+  final User user = await account.get();
+
+  try {
+    print("👻 this is the catgoer $category and $subCategory");
+    final response = await database.listDocuments(
+      databaseId: appwriteDatabaseId,
+      collectionId: appwriteMistakesCollectionId,
+      queries: [
+        Query.equal("userId", user.$id),
+        Query.equal("categoryId", category),
+        Query.equal("subCategoryId", subCategory),
+      ],
+    );
+
+    // Ensure the function returns a List<String>
+    print("🙏🏻🙏🏻🙏🏻🙏🏻 $response");
+    return response.documents.map((doc) => doc.data["title"] as String).toList();
+  } catch (e) {
+    print("Error fetching mistakes: $e");
+    return []; // Return an empty list if there's an error
+  }
+}
+
+
 
 
 

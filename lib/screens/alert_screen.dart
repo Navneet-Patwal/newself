@@ -146,7 +146,7 @@ class _AlertScreenState extends State<AlertScreen> {
 
     subscription.stream.listen((response) async {
       if(response.payload.isEmpty){
-        print("⚠️ Received null payload from Appwrite Realtime");
+        //print("⚠️ Received null payload from Appwrite Realtime");
         return;
       }
       //print("📢 Real-time event received: ${response.events}");
