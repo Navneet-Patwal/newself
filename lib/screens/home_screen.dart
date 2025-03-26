@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:khud/components/animation_creator.dart';
 import 'package:khud/components/search_bar.dart';
 import 'package:khud/constants/constants.dart';
+import 'package:khud/notifications/notification.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -48,6 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),]
                   ),
                 ),
+
               ],
             ),
         )

@@ -5,6 +5,7 @@ import 'package:khud/splashscreen/splash_screen.dart';
 
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(
     const MyApp(),
   );
