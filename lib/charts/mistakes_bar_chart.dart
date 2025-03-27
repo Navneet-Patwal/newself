@@ -19,16 +19,16 @@ class MistakesBarChart extends StatefulWidget {
   State<MistakesBarChart> createState() => _MistakesBarChartState();
 }
 
-class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerProviderStateMixin{
+class _MistakesBarChartState extends State<MistakesBarChart>
+    with SingleTickerProviderStateMixin {
   int? selectedIndex;
   String? selectedCategory;
   late AnimationController _controller;
   int? selectedSubCategory; // Stores the index of the selected pie section
-  String? selectedSubCategoryName; // Stores the name of the selected subcategory
-
+  String?
+      selectedSubCategoryName; // Stores the name of the selected subcategory
 
   final Map<String, Color> _colorMap = {}; // Store assigned colors
-
 
   @override
   void initState() {
@@ -44,7 +44,6 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
     _controller.dispose();
     super.dispose();
   }
-
 
   Color _getColor(String subCategory) {
     if (!_colorMap.containsKey(subCategory)) {
@@ -107,7 +106,7 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.auto_graph, size: 30, color:purpleColor),
+                Icon(Icons.auto_graph, size: 30, color: purpleColor),
                 SizedBox(width: 5),
                 Text(
                   " Mistake Analysis",
@@ -145,11 +144,11 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
                     sideTitles: SideTitles(showTitles: false),
                   ),
                   rightTitles:
-                  AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      AxisTitles(sideTitles: SideTitles(showTitles: false)),
                   topTitles:
-                  AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      AxisTitles(sideTitles: SideTitles(showTitles: false)),
                   bottomTitles:
-                  AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      AxisTitles(sideTitles: SideTitles(showTitles: false)),
                 ),
                 gridData: const FlGridData(show: true),
                 borderData: FlBorderData(
@@ -193,24 +192,24 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
           ),
           child: selectedIndex != null
               ? Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.check_circle,
-                    color: Colors.deepOrangeAccent),
-                Text(
-                  " ${categoryNames[selectedIndex!]}",
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.blue,
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.check_circle,
+                          color: Colors.deepOrangeAccent),
+                      Text(
+                        " ${categoryNames[selectedIndex!]}",
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blue,
+                        ),
+                        key: ValueKey(selectedIndex),
+                      ),
+                    ],
                   ),
-                  key: ValueKey(selectedIndex),
-                ),
-              ],
-            ),
-          )
+                )
               : const SizedBox.shrink(),
         ),
 
@@ -230,14 +229,15 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
     );
   }
 
-
   Widget _buildPieChart(String category) {
     if (!widget.subCategoryMistakeStats.containsKey(category)) {
       return const SizedBox.shrink(); // Hide chart if no subcategories exist
     }
 
-    Map<String, int> subCategoryCounts = widget.subCategoryMistakeStats[category]!;
-    int totalMistakes = subCategoryCounts.values.fold(0, (sum, value) => sum + value);
+    Map<String, int> subCategoryCounts =
+        widget.subCategoryMistakeStats[category]!;
+    int totalMistakes =
+        subCategoryCounts.values.fold(0, (sum, value) => sum + value);
 
     int? touchedIndex; // Track the touched section
     String? selectedSubCategoryName; // Track selected subcategory
@@ -253,7 +253,10 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
                 const Icon(Icons.pie_chart, color: purpleColor, size: 30),
                 Text(
                   " Breakdown of $category",
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: purpleColor),
+                  style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: purpleColor),
                 ),
               ],
             ),
@@ -262,13 +265,16 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
               child: PieChart(
                 PieChartData(
                   sections: subCategoryCounts.entries.map((entry) {
-                    int index = subCategoryCounts.keys.toList().indexOf(entry.key);
+                    int index =
+                        subCategoryCounts.keys.toList().indexOf(entry.key);
                     double percentage = (entry.value / totalMistakes) * 100;
 
                     return PieChartSectionData(
                       value: entry.value.toDouble(),
                       title: "${percentage.toStringAsFixed(1)}%",
-                      radius: touchedIndex == index ? 60 : 50, // Elevate touched section
+                      radius: touchedIndex == index
+                          ? 60
+                          : 50, // Elevate touched section
                       titleStyle: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -281,23 +287,26 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
                           )
                         ],
                       ),
-                      color: _getColor(entry.key).withAlpha(touchedIndex == index ? 255 : 220), // Change opacity
+                      color: _getColor(entry.key).withAlpha(
+                          touchedIndex == index ? 255 : 220), // Change opacity
                     );
                   }).toList(),
                   centerSpaceRadius: 40,
                   sectionsSpace: 2,
                   pieTouchData: PieTouchData(
-                    touchCallback: (FlTouchEvent event, PieTouchResponse? response) {
-                      if (response != null && response.touchedSection != null) {
-                        setState(() {
-                          touchedIndex = response.touchedSection!.touchedSectionIndex;
-                          selectedSubCategoryName = subCategoryCounts.keys.toList()[touchedIndex!]; // Get subcategory name
-                        });
-                      } else {
-                        setState(() {
-                          touchedIndex = null;
-                          selectedSubCategoryName = null;
-                        });
+                    touchCallback:
+                        (FlTouchEvent event, PieTouchResponse? response) {
+                      if (event is FlTapUpEvent) {
+                        // Ensure it's a tap, not a scroll
+                        if (response != null &&
+                            response.touchedSection != null) {
+                          setState(() {
+                            touchedIndex =
+                                response.touchedSection!.touchedSectionIndex;
+                            selectedSubCategoryName =
+                                subCategoryCounts.keys.toList()[touchedIndex!];
+                          });
+                        }
                       }
                     },
                   ),
@@ -318,7 +327,10 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
                         color: _getColor(entry.key),
                         borderRadius: BorderRadius.circular(2),
                         border: Border.all(
-                          color: touchedIndex == subCategoryCounts.keys.toList().indexOf(entry.key)
+                          color: touchedIndex ==
+                                  subCategoryCounts.keys
+                                      .toList()
+                                      .indexOf(entry.key)
                               ? Colors.black
                               : Colors.transparent, // Add border to selected
                           width: 1.5,
@@ -328,7 +340,10 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
                     const SizedBox(width: 5),
                     Text(
                       entry.key,
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: purpleColor),
+                      style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: purpleColor),
                     ),
                   ],
                 );
@@ -344,42 +359,107 @@ class _MistakesBarChartState extends State<MistakesBarChart> with SingleTickerPr
     );
   }
 
-
-
   Widget _showMistakeDetails(String category, String subCategory) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            "Mistakes in $subCategory",
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.red),
-          ),
-          FutureBuilder<List<String>>(
-            future: getMistakesList(category, subCategory),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const CircularProgressIndicator();
-              }
-              if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                return const Text("No mistakes recorded.");
-              }
+      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+      child: Card(
+        color: Colors.blueGrey[50], // Subtle background for contrast
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        elevation: 4, // Light shadow for depth
+        child: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 🔹 Title Row with Lightbulb Icon
+              Row(
+                children: [
+                  const Icon(Icons.lightbulb, color: Colors.teal, size: 24),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    // Prevents overflow!
+                    child: Text(
+                      "Lessons from $subCategory",
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.teal,
+                      ),
+                      maxLines: 2, // Allows wrapping
+                      overflow: TextOverflow.ellipsis, // Adds "..." if too long
+                    ),
+                  )
+                ],
+              ),
+              const SizedBox(height: 8),
 
-              return Column(
-                children: snapshot.data!
-                    .map((mistake) => ListTile(
-                  leading: const Icon(Icons.error, color: Colors.orange),
-                  title: Text(mistake, style: TextStyle(color: purpleColor,fontSize: 14),),
-                ))
-                    .toList(),
-              );
-            },
+              // 🔄 FutureBuilder to Fetch Mistakes
+              FutureBuilder<List<String>>(
+                future: getMistakesList(category, subCategory),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 10),
+                        child: CircularProgressIndicator(color: Colors.teal),
+                      ),
+                    );
+                  }
+                  if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        "No mistakes found. Keep up the good work! 🎉",
+                        style: TextStyle(fontSize: 14, color: Colors.grey),
+                      ),
+                    );
+                  }
+
+                  return AnimatedSize(
+                    duration: const Duration(milliseconds: 300),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.lightBlue[100], // Soft blue tone
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.teal, width: 1.2),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: SizedBox(
+                          height: snapshot.data!.length > 3
+                              ? 150
+                              : null, // Scroll if many items
+                          child: ListView.builder(
+                            physics: const BouncingScrollPhysics(),
+                            shrinkWrap: true,
+                            itemCount: snapshot.data!.length,
+                            itemBuilder: (context, index) {
+                              return ListTile(
+                                leading: const Icon(Icons.check_circle,
+                                    color: Colors.green),
+                                title: Text(
+                                  snapshot.data![index],
+                                  style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500),
+                                ),
+                                trailing: Icon(Icons.arrow_forward_ios,
+                                    color: Colors.grey[600], size: 16),
+                                onTap: () {
+                                  // 🔥 Future Expansion: Show mistake details
+                                },
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
-
-
 }
