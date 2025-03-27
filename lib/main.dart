@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:khud/notifications/notification.dart';
 import 'package:khud/splashscreen/splash_screen.dart';
 
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  NotiService().initNotifications();
   runApp(
     const MyApp(),
   );

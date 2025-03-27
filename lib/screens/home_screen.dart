@@ -49,7 +49,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),]
                   ),
                 ),
-
+              ElevatedButton(onPressed: (){
+              NotiService().showNotification(
+                title: 'lesson',
+                body:"this is new noti"
+              );
+              }, child: const Text("show noti"))
               ],
             ),
         )
