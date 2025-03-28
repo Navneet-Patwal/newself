@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:khud/notifications/notification.dart';
 import 'package:khud/splashscreen/splash_screen.dart';
+import 'package:timezone/data/latest.dart' as tz;
 
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  NotiService().initNotifications();
+  tz.initializeTimeZones();
+  await NotiService().initNotifications();
   runApp(
     const MyApp(),
   );

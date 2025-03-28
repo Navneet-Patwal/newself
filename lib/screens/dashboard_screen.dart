@@ -39,6 +39,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     ]);
 
     subscription.stream.listen((response) async {
+      print("➕➕➕ dash board $response");
       if (response.events.any((event) =>
       event.contains('.create') || event.contains('.update') || event.contains('.delete'))) {
         fetchInitialMistakeStats(); // Fetch updated stats

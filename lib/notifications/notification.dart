@@ -1,12 +1,21 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-
+import 'package:timezone/timezone.dart' as tz;
+import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
 class NotiService {
+
+
   final FlutterLocalNotificationsPlugin notificationsPlugin = FlutterLocalNotificationsPlugin();
   bool _isInitialized = false;
   bool get isInitialized => _isInitialized;
 
   Future<void> initNotifications() async {
     if (_isInitialized) return;
+
+
+    tz.initializeTimeZones();
+    final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
+    tz.setLocalLocation(tz.getLocation(currentTimeZone));
 
     const AndroidInitializationSettings initAndroidSettings =
     AndroidInitializationSettings("@mipmap/ic_launcher");
@@ -34,14 +43,21 @@ class NotiService {
     _isInitialized = true;
   }
 
-  NotificationDetails notificationDetails() {
-    return const NotificationDetails(
+
+  NotificationDetails notificationDetails(String? title, String? body) {
+    return NotificationDetails(
       android: AndroidNotificationDetails(
         'daily_channel_id', // Must match the channel ID
         'Daily Notifications',
         channelDescription: 'Daily Notification',
         importance: Importance.max,
         priority: Priority.high,
+        largeIcon: DrawableResourceAndroidBitmap('@mipmap/ic_launcher'),
+        styleInformation: BigTextStyleInformation(
+          body ?? '', // Expandable content
+          contentTitle: title,
+          summaryText: 'Alert',
+        ),
       ),
     );
   }
@@ -51,7 +67,36 @@ class NotiService {
       id,
       title,
       body,
-      notificationDetails(),
+      notificationDetails(title, body),
     );
+  }
+
+  // 🔹 Schedule notifications
+  Future<void> scheduleNotifications(
+      {int id = 10, required String title, required String body, required DateTime alert}) async {
+    try {
+      final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(currentTimeZone));
+
+      tz.TZDateTime scheduledTime = tz.TZDateTime.from(alert, tz.local);
+
+      await notificationsPlugin.zonedSchedule(
+        id,
+        title,
+        body,
+        scheduledTime,  // ✅ Pass the converted tz.TZDateTime
+        notificationDetails(title, body),
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      );
+
+      print("✅ Notification Scheduled for: $scheduledTime");
+
+    } catch (error) {
+      print("❌ ERROR Scheduling Notification: $error");
+    }
+  }
+
+  Future<void> cancelAllNotifications() async {
+    await notificationsPlugin.cancelAll();
   }
 }

@@ -4,6 +4,7 @@ import 'package:khud/appwrite/auth_api.dart';
 import 'package:khud/components/animation_creator.dart';
 import 'package:khud/constants/constants.dart';
 import 'package:khud/models/snackbar_model.dart';
+import 'package:khud/notifications/notification.dart';
 
 import '../components/category_selector.dart';
 class LearningScreen extends StatefulWidget {
@@ -287,7 +288,12 @@ class _LearningScreenState extends State<LearningScreen> {
                             children: [
                               Spacer(),
                               ElevatedButton(
-                                onPressed: submitForm,
+                                onPressed: (){
+                                  submitForm();
+                                  NotiService().scheduleNotifications(title: title!, body: description!,
+                                  alert:alertDate!
+                                  );
+                                },
                                 style: ElevatedButton.styleFrom(
                                     backgroundColor: purpleColor,
                                     shape: RoundedRectangleBorder(
