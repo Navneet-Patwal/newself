@@ -73,15 +73,15 @@ class NotiService {
 
   // 🔹 Schedule notifications
   Future<void> scheduleNotifications(
-      {int id = 10, required String title, required String body, required DateTime alert}) async {
+      { required String title, required String body, required DateTime alert }) async {
     try {
       final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(currentTimeZone));
 
       tz.TZDateTime scheduledTime = tz.TZDateTime.from(alert, tz.local);
-
+      int uniqueId = DateTime.now().millisecondsSinceEpoch.remainder(100000);
       await notificationsPlugin.zonedSchedule(
-        id,
+        uniqueId,
         title,
         body,
         scheduledTime,  // ✅ Pass the converted tz.TZDateTime

@@ -290,7 +290,8 @@ class _LearningScreenState extends State<LearningScreen> {
                               ElevatedButton(
                                 onPressed: (){
                                   submitForm();
-                                  NotiService().scheduleNotifications(title: title!, body: description!,
+                                  NotiService().scheduleNotifications(
+                                      title: title!, body: description!,
                                   alert:alertDate!
                                   );
                                 },
