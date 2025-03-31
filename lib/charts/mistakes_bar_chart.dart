@@ -109,7 +109,7 @@ class _MistakesBarChartState extends State<MistakesBarChart>
                 Icon(Icons.auto_graph, size: 30, color: purpleColor),
                 SizedBox(width: 5),
                 Text(
-                  " Mistake Analysis",
+                  " Mistakes Analysis",
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -148,7 +148,19 @@ class _MistakesBarChartState extends State<MistakesBarChart>
                   topTitles:
                       AxisTitles(sideTitles: SideTitles(showTitles: false)),
                   bottomTitles:
-                      AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      AxisTitles(
+                        axisNameWidget: Padding(
+                          padding: EdgeInsets.only(top:0),
+                          child: Text(
+                            "Categories",
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        axisNameSize: 40
+                      ),
                 ),
                 gridData: const FlGridData(show: true),
                 borderData: FlBorderData(
@@ -192,7 +204,7 @@ class _MistakesBarChartState extends State<MistakesBarChart>
           ),
           child: selectedIndex != null
               ? Padding(
-                  padding: const EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.only(top: 4),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -445,7 +457,7 @@ class _MistakesBarChartState extends State<MistakesBarChart>
                                 trailing: Icon(Icons.arrow_forward_ios,
                                     color: Colors.grey[600], size: 16),
                                 onTap: () {
-                                  // 🔥 Future Expansion: Show mistake details
+
                                 },
                               );
                             },

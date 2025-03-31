@@ -34,15 +34,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   // ✅ Setup real-time listener for mistake stats
   void _setupRealtimeListener() {
+    final Realtime realtime = Realtime(client); // Assuming 'client' is accessible here
     subscription = realtime.subscribe([
       'databases.$appwriteDatabaseId.collections.$appwriteMistakesCollectionId.documents'
     ]);
 
     subscription.stream.listen((response) async {
-      print("➕➕➕ dash board $response");
-      if (response.events.any((event) =>
-      event.contains('.create') || event.contains('.update') || event.contains('.delete'))) {
-        fetchInitialMistakeStats(); // Fetch updated stats
+      if (response.payload.isNotEmpty) {
+        //print("➕➕➕ dash board $response");
+        if (response.events.any((event) =>
+        event.contains('.create') || event.contains('.update') || event.contains('.delete'))) {
+          fetchInitialMistakeStats(); // Fetch updated stats
+        }
       }
     });
   }

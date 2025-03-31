@@ -9,12 +9,10 @@ final Client client = Client()
     .setEndpoint("https://cloud.appwrite.io/v1")
     .setProject("6790f59100263570c236");
 
-
-
 final account = Account(client);
 final avatar = Avatars(client);
 final databases =  Databases(client);
-final Realtime realtime = Realtime(client);
+
 
 
 

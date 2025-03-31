@@ -107,7 +107,6 @@
 // }
 
 import 'dart:async';
-
 import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/models.dart';
 import 'package:flutter/material.dart';
@@ -141,15 +140,22 @@ class _AlertScreenState extends State<AlertScreen> {
   }
 
   // ✅ Setup real-time listener
-  void _setupRealtimeListener() {
-    subscription = realtime.subscribe(['databases.$appwriteDatabaseId.collections.$appwriteMistakesCollectionId.documents']);
+  void _setupRealtimeListener() async {
+    final User user = await account.get();
+    subscription = realtime.subscribe(
+        ['databases.$appwriteDatabaseId.collections.$appwriteMistakesCollectionId.documents']);
 
     subscription.stream.listen((response) async {
-      //print("📢 Real-time event received: ${response.events}");
-      if (response.events.any((event) =>
-      event.contains('.create') || event.contains('.update') || event.contains('.delete'))) {
-        //print("✅ Fetching new alerts due to: ${response.events}");
-        fetchInitialAlerts(); // Fetch latest alerts
+      print("📢 Real-time event received: ${response.payload}");
+      if (response.payload.isNotEmpty == true) {
+        final String updatedBy = response.payload['userId']; // Get the user ID who triggered the event
+
+        if (updatedBy == user.$id) { // 🔥 Only fetch if the logged-in user made the change
+          print("✅ Fetching new alerts, triggered by current user.");
+          fetchInitialAlerts();
+        } else {
+          print("🚫 Ignoring update from another user.");
+        }
       }
     });
   }
@@ -187,7 +193,7 @@ class _AlertScreenState extends State<AlertScreen> {
               } else if (snapshot.hasError) {
                 return Center(child: Text("Error fetching alerts"));
               } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                return Center(child: Text("No alerts found"));
+                return Center(child: Text("No alerts found", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),));
               } else {
                 return ListView.builder(
                     itemCount: snapshot.data!.length,

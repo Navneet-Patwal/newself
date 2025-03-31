@@ -139,7 +139,7 @@ class _AlertComponentState extends State<AlertComponent> {
       child: InkWell(
         onTap: () => _showAlertDetails(context),
         borderRadius: BorderRadius.circular(5), // Ripple effect rounded
-        splashColor: Colors.yellowAccent.withOpacity(0.3),
+        splashColor: Colors.yellowAccent.withAlpha(130),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Container(
