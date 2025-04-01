@@ -1,4 +1,7 @@
+import 'package:appwrite/models.dart';
 import 'package:flutter/material.dart';
+import 'package:khud/appwrite/auth_api.dart';
+import 'package:khud/components/alert_component.dart';
 import 'package:khud/constants/constants.dart';
 
 // class CategoryScreen extends StatefulWidget {
@@ -196,7 +199,8 @@ class CategoryScreen extends StatefulWidget {
   State<CategoryScreen> createState() => _CategoryScreenState();
 }
 
-class _CategoryScreenState extends State<CategoryScreen> with TickerProviderStateMixin {
+class _CategoryScreenState extends State<CategoryScreen>
+    with TickerProviderStateMixin {
   final Map<String, List<String>> mistakeCategories = {
     "Cognitive Mistakes": [
       "Misunderstanding",
@@ -262,7 +266,8 @@ class _CategoryScreenState extends State<CategoryScreen> with TickerProviderStat
           centerTitle: true,
           title: const Text(
             'Categories',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30, color: purpleColor),
+            style: TextStyle(
+                fontWeight: FontWeight.bold, fontSize: 30, color: purpleColor),
           ),
           backgroundColor: Color(0xFFF7E739),
           bottom: TabBar(
@@ -274,10 +279,13 @@ class _CategoryScreenState extends State<CategoryScreen> with TickerProviderStat
             isScrollable: true,
             tabs: mistakeCategories.keys.map((category) {
               return Tab(
-                icon: Icon(categoryIcons[category], color: iconsColors[category]),
+                icon:
+                    Icon(categoryIcons[category], color: iconsColors[category]),
                 child: Text(
                   category,
-                  style: TextStyle(color: iconsColors[category], fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                      color: iconsColors[category],
+                      fontWeight: FontWeight.bold),
                 ),
               );
             }).toList(),
@@ -314,12 +322,35 @@ class _CategoryScreenState extends State<CategoryScreen> with TickerProviderStat
                   Expanded(
                     child: TabBarView(
                       children: mistakeCategories[category]!.map((subCategory) {
-                        return Center(
-                          child: Text(
-                            "Details about $subCategory",
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: iconsColors[category]),
-                          ),
-                        );
+                        return FutureBuilder(
+                            future: subCategoryMistakes(subCategory),
+                            builder: (context, snapshot) {
+                              if (snapshot.connectionState == ConnectionState.waiting) {
+                                return Center(
+                                    child: CircularProgressIndicator()); // Loading state
+                              } else if (snapshot.hasError) {
+                                return Center(
+                                    child: Text("Error fetching alerts"));
+                              } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                                return Center(
+                                    child: Text( "No $subCategory data found",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 18,color: purpleColor),
+                                ));
+                              } else {
+                                return ListView.builder(
+                                    itemCount: snapshot.data!.length,
+                                    itemBuilder: (context, index) {
+                                      Document mistake = snapshot.data![index];
+                                      return AlertComponent(id: mistake.$id,
+                                          title: mistake.data["title"],
+                                          description: mistake.data['description'],
+                                          alertDate: DateTime.parse(mistake.data["alertDate"]).toLocal(),
+                                          createdAt: DateTime.parse(mistake.$createdAt).toLocal());
+                                    });
+                              }
+                            });
                       }).toList(),
                     ),
                   ),
@@ -332,8 +363,3 @@ class _CategoryScreenState extends State<CategoryScreen> with TickerProviderStat
     );
   }
 }
-
-
-
-
-

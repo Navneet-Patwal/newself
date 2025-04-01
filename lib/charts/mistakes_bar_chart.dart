@@ -1,5 +1,7 @@
+import 'package:appwrite/models.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:khud/constants/constants.dart';
 
 import '../appwrite/auth_api.dart';
@@ -57,6 +59,7 @@ class _MistakesBarChartState extends State<MistakesBarChart>
     return colorsPieChart[
         index % colorsPieChart.length]; // Rotate through colors
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -389,7 +392,6 @@ class _MistakesBarChartState extends State<MistakesBarChart>
                   const Icon(Icons.lightbulb, color: Colors.teal, size: 24),
                   const SizedBox(width: 8),
                   Expanded(
-                    // Prevents overflow!
                     child: Text(
                       "Lessons from $subCategory",
                       style: const TextStyle(
@@ -398,15 +400,15 @@ class _MistakesBarChartState extends State<MistakesBarChart>
                         color: Colors.teal,
                       ),
                       maxLines: 2, // Allows wrapping
-                      overflow: TextOverflow.ellipsis, // Adds "..." if too long
+                      overflow: TextOverflow.ellipsis,
                     ),
-                  )
+                  ),
                 ],
               ),
               const SizedBox(height: 8),
 
               // 🔄 FutureBuilder to Fetch Mistakes
-              FutureBuilder<List<String>>(
+              FutureBuilder<List<Document>>(
                 future: getMistakesList(category, subCategory),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
@@ -426,45 +428,80 @@ class _MistakesBarChartState extends State<MistakesBarChart>
                     );
                   }
 
-                  return AnimatedSize(
-                    duration: const Duration(milliseconds: 300),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.lightBlue[100], // Soft blue tone
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.teal, width: 1.2),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: SizedBox(
-                          height: snapshot.data!.length > 3
-                              ? 150
-                              : null, // Scroll if many items
+                  Set<int> expandedIndexes = {}; // Track expanded items
+
+                  return StatefulBuilder(
+                    builder: (context, setState) {
+                      return Container(
+                        decoration: BoxDecoration(
+                          color: Colors.lightBlue[100], // Soft blue tone
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: Colors.teal, width: 1.2),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
                           child: ListView.builder(
                             physics: const BouncingScrollPhysics(),
                             shrinkWrap: true,
                             itemCount: snapshot.data!.length,
                             itemBuilder: (context, index) {
-                              return ListTile(
-                                leading: const Icon(Icons.check_circle,
-                                    color: Colors.green),
-                                title: Text(
-                                  snapshot.data![index],
-                                  style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w500),
-                                ),
-                                trailing: Icon(Icons.arrow_forward_ios,
-                                    color: Colors.grey[600], size: 16),
-                                onTap: () {
+                              Document mistake = snapshot.data![index];
+                              bool isExpanded = expandedIndexes.contains(index);
 
-                                },
+                              return Column(
+                                children: [
+                                  ListTile(
+                                    leading: const Icon(Icons.check_circle,
+                                        color: Colors.green),
+                                    title: Text(
+                                      mistake.data["title"],
+                                      style: const TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w500),
+                                    ),
+                                    trailing: Icon(
+                                      isExpanded
+                                          ? Icons.keyboard_arrow_down
+                                          : Icons.keyboard_arrow_right,
+                                      color: Colors.grey[600],
+                                    ),
+                                    onTap: () {
+                                      setState(() {
+                                        if (isExpanded) {
+                                          expandedIndexes.remove(index);
+                                        } else {
+                                          expandedIndexes.add(index);
+                                        }
+                                      });
+                                    },
+                                  ),
+                                  // Description Container (Expands when tapped)
+                                  AnimatedSize(
+                                    duration: const Duration(milliseconds: 300),
+                                    curve: Curves.easeInOut,
+                                    child: isExpanded
+                                        ? Padding(
+                                      padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 8.0),
+                                      child: Align(
+                                        alignment: Alignment.centerLeft, // Ensures left alignment
+                                        child: Text(
+                                          mistake.data["description"],
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            color: Colors.black87,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                        : const SizedBox.shrink(),
+                                  ),
+                                ],
                               );
                             },
                           ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   );
                 },
               ),
@@ -474,4 +511,6 @@ class _MistakesBarChartState extends State<MistakesBarChart>
       ),
     );
   }
+
+
 }

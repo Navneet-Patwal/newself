@@ -205,7 +205,7 @@ Future<Map<String, Map<String, int>>> getMistakeStats() async {
   }
 }
 
-Future<List<String>> getMistakesList(String category, String subCategory) async {
+Future<List<Document>> getMistakesList(String category, String subCategory) async {
   final database = Databases(client);
   final User user = await account.get();
 
@@ -223,13 +223,33 @@ Future<List<String>> getMistakesList(String category, String subCategory) async 
 
     // Ensure the function returns a List<String>
     print("🙏🏻🙏🏻🙏🏻🙏🏻 $response");
-    return response.documents.map((doc) => doc.data["title"] as String).toList();
+    return response.documents;
   } catch (e) {
     print("Error fetching mistakes: $e");
     return []; // Return an empty list if there's an error
   }
 }
 
+
+Future<List<Document>> subCategoryMistakes(String subcategory) async{
+  try {
+    final User user = await account.get();
+    DocumentList result = await databases.listDocuments(
+      databaseId: appwriteDatabaseId,
+      collectionId: "67bbf85c003c70b74eb5",
+      queries: [
+        Query.equal("userId", user.$id), // ✅ Fetch only mistakes of this user
+        Query.equal('subCategoryId', subcategory), // Fetch only of this sub category
+      ],
+    );
+    // print(result.documents);
+    return result.documents;
+
+  } catch (e) {
+    // print("Error fetching mistakes: $e");
+    return [];
+  }
+}
 
 
 
