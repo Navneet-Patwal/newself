@@ -96,6 +96,7 @@ class NotiService {
     }
   }
 
+
   Future<void> cancelAllNotifications() async {
     await notificationsPlugin.cancelAll();
   }

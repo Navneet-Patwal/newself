@@ -10,6 +10,8 @@ class AlertComponent extends StatefulWidget {
   final String description;
   final DateTime alertDate;
   final DateTime createdAt;
+  final bool show;
+  final Color? bgColor;
 
   const AlertComponent({
     super.key,
@@ -18,6 +20,8 @@ class AlertComponent extends StatefulWidget {
     required this.description,
     required this.alertDate,
     required this.createdAt,
+    required this.show,
+    this.bgColor,
   });
 
   @override
@@ -27,6 +31,7 @@ class AlertComponent extends StatefulWidget {
 class _AlertComponentState extends State<AlertComponent> {
   late bool isOn = true;
   final TextStyle styles = const TextStyle(color: Color(0xFFF7F7F9));
+
 
   void _showAlertDetails(BuildContext context) {
     showModalBottomSheet(
@@ -145,7 +150,7 @@ class _AlertComponentState extends State<AlertComponent> {
           child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFF2B2D42),
+              color: widget.bgColor ?? Color(0xFF2B2D42),
               borderRadius: BorderRadius.circular(5),
             ),
             child: Row(
@@ -215,12 +220,12 @@ class _AlertComponentState extends State<AlertComponent> {
                   icon: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
                     transitionBuilder: (child, anim) => ScaleTransition(scale: anim, child: child),
-                    child: Icon(
+                    child: widget.show ? Icon(
                       isOn ? Icons.notifications_none_rounded : Icons.notifications_paused,
                       key: ValueKey(isOn),
                       size: 36,
                       color: const Color(0xFFF7F7F9),
-                    ),
+                    ):null,
                   ),
                 ),
               ],

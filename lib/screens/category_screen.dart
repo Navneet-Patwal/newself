@@ -347,7 +347,10 @@ class _CategoryScreenState extends State<CategoryScreen>
                                           title: mistake.data["title"],
                                           description: mistake.data['description'],
                                           alertDate: DateTime.parse(mistake.data["alertDate"]).toLocal(),
-                                          createdAt: DateTime.parse(mistake.$createdAt).toLocal());
+                                          createdAt: DateTime.parse(mistake.$createdAt).toLocal(),
+                                          show: false,
+                                      );
+
                                     });
                               }
                             });
