@@ -135,7 +135,7 @@ class _AlertScreenState extends State<AlertScreen> {
 
   // ✅ Fetch initial alerts from Appwrite
   void fetchInitialAlerts() async {
-    List<Document> latestAlerts = await getAlerts();
+    List<Document> latestAlerts = await getMistakes(false);
     _alertsStreamController.add(latestAlerts);
   }
 

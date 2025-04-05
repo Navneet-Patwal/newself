@@ -91,7 +91,7 @@ Future<bool> logOut() async {
          'alertDate': alertDate.toUtc().toIso8601String(),
          'categoryId': selectedCategory,
          'subCategoryId': selectedSubCategory,
-         'mistakeId': ID.unique(),
+         'alertOn':true
        },
      );
    }
@@ -104,16 +104,15 @@ Future<bool> logOut() async {
 }
 
 
-Future<List<Document>> getAlerts() async{
+Future<List<Document>> getMistakes(bool getting) async{
   try {
     final User user = await account.get();
     DocumentList result = await databases.listDocuments(
       databaseId: appwriteDatabaseId,
       collectionId: "67bbf85c003c70b74eb5",
-      queries: [
-        Query.equal("userId", user.$id), // ✅ Fetch only alerts of this user
-        //Query.orderDesc("\$createdAt"), // (Optional) Sort by latest
-      ],
+      queries: getting?[
+        Query.equal("userId", user.$id),
+      ]:[Query.equal("userId", user.$id),Query.equal("alertOn",true)]
     );
 
 
@@ -251,6 +250,23 @@ Future<List<Document>> subCategoryMistakes(String subcategory) async{
   }
 }
 
+Future<bool> deleteAlert(String mistakeId) async {
+  try {
+    await databases.updateDocument(
+      databaseId: appwriteDatabaseId, // Replace with your Appwrite Database ID
+      collectionId: appwriteMistakesCollectionId, // Replace with your Appwrite Collection ID
+      documentId: mistakeId,
+      data: {
+        "alertOn":false
+      }
+    );
+    // print("Document deleted successfully!");
+    return true;
+  } catch (e) {
+    // print("Error deleting document: $e");
+    return false;
+  }
+}
 
 
 

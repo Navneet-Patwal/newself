@@ -33,3 +33,58 @@ List<Color> colorsPieChart = [
   Colors.green, // A nice natural contrast
   Colors.brown,
 ];
+
+final Map<String, List<String>> mistakeCategories = {
+  "Cognitive Mistakes": [
+    "Misunderstanding",
+    "Assumption Error",
+    "Lack of Attention to Detail",
+    "Overconfidence"
+  ],
+  "Procedural Mistakes": [
+    "Skipping Steps",
+    "Miscommunication",
+    "Technical Mistake",
+    "Time Mismanagement"
+  ],
+  "Emotional Mistakes": [
+    "Impulsivity",
+    "Fear of Failure",
+    "Overreaction",
+    "Ignoring Feedback"
+  ],
+  "Social & Interpersonal Mistakes": [
+    "Lack of Empathy",
+    "Speaking Without Thinking",
+    "Trusting the Wrong Person",
+    "Poor Conflict Resolution"
+  ],
+  "Ethical & Moral Mistakes": [
+    "Dishonesty",
+    "Breaking Commitments",
+    "Unethical Decision-Making"
+  ],
+  "Learning & Growth Mistakes": [
+    "Not Asking for Help",
+    "Resisting Change",
+    "Not Reviewing Past Mistakes"
+  ],
+};
+
+final Map<String, Color> iconsColors = {
+  "Cognitive Mistakes": Color(0xFF3F51B5),
+  "Procedural Mistakes": Color(0xFF003366),
+  "Emotional Mistakes": Color(0xFFFF4F58),
+  "Social & Interpersonal Mistakes": Color(0xFF672A4E),
+  "Ethical & Moral Mistakes": Color(0xFF0B6E4F),
+  "Learning & Growth Mistakes": Color(0xFF235789),
+};
+
+final Map<String, IconData> categoryIcons = {
+  "Cognitive Mistakes": Icons.lightbulb,
+  "Procedural Mistakes": Icons.settings,
+  "Emotional Mistakes": Icons.favorite,
+  "Social & Interpersonal Mistakes": Icons.group,
+  "Ethical & Moral Mistakes": Icons.balance,
+  "Learning & Growth Mistakes": Icons.school,
+};

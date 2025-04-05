@@ -119,7 +119,7 @@ class _AlertComponentState extends State<AlertComponent> {
                     onPressed: () async {
                       FocusScope.of(context).unfocus();
                       Navigator.pop(context);
-                      confirmDelete(context, widget.id);
+                      widget.show ? deleteAlert(widget.id) : confirmDelete(context, widget.id);
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.yellowAccent,
