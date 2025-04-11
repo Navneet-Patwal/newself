@@ -4,8 +4,6 @@ import 'package:khud/appwrite/auth_api.dart';
 import 'package:khud/components/alert_component.dart';
 import 'package:khud/constants/constants.dart';
 
-
-
 class CategoryScreen extends StatefulWidget {
   const CategoryScreen({super.key});
 
@@ -157,7 +155,8 @@ class _CategoryScreenState extends State<CategoryScreen>
                                     itemCount: snapshot.data!.length,
                                     itemBuilder: (context, index) {
                                       Document mistake = snapshot.data![index];
-                                      return AlertComponent(id: mistake.$id,
+                                      return AlertComponent(
+                                          id: mistake.$id,
                                           title: mistake.data["title"],
                                           description: mistake.data['description'],
                                           alertDate: DateTime.parse(mistake.data["alertDate"]).toLocal(),

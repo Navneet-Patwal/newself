@@ -3,8 +3,10 @@ import 'package:intl/intl.dart';
 import 'package:khud/appwrite/auth_api.dart';
 import 'package:khud/constants/constants.dart';
 import 'package:khud/models/snackbar_model.dart';
+import 'package:khud/notifications/notification.dart';
 
 class AlertComponent extends StatefulWidget {
+  final int? uniqueId;
   final String id;
   final String title;
   final String description;
@@ -15,6 +17,7 @@ class AlertComponent extends StatefulWidget {
 
   const AlertComponent({
     super.key,
+    this.uniqueId,
     required this.id,
     required this.title,
     required this.description,
@@ -120,6 +123,7 @@ class _AlertComponentState extends State<AlertComponent> {
                       FocusScope.of(context).unfocus();
                       Navigator.pop(context);
                       widget.show ? deleteAlert(widget.id) : confirmDelete(context, widget.id);
+                      NotiService().cancelNotification(widget.uniqueId!);
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.yellowAccent,

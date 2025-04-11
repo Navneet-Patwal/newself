@@ -73,13 +73,13 @@ class NotiService {
 
   // 🔹 Schedule notifications
   Future<void> scheduleNotifications(
-      { required String title, required String body, required DateTime alert }) async {
+      { required String title, required String body, required DateTime alert , required int uniqueId}) async {
     try {
       final String currentTimeZone = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(currentTimeZone));
 
       tz.TZDateTime scheduledTime = tz.TZDateTime.from(alert, tz.local);
-      int uniqueId = DateTime.now().millisecondsSinceEpoch.remainder(100000);
+      // int uniqueId = DateTime.now().millisecondsSinceEpoch.remainder(100000);
       await notificationsPlugin.zonedSchedule(
         uniqueId,
         title,
@@ -97,7 +97,24 @@ class NotiService {
   }
 
 
+  Future<void> cancelNotification(int notificationId) async {
+    try {
+      await notificationsPlugin.cancel(notificationId);
+      print("✅ Notification with ID $notificationId has been cancelled.");
+    } catch (error) {
+      print("❌ ERROR Cancelling Notification: $error");
+    }
+  }
+
+
+
+
   Future<void> cancelAllNotifications() async {
     await notificationsPlugin.cancelAll();
   }
+
+
 }
+
+
+

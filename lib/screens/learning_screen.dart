@@ -23,6 +23,7 @@ class _LearningScreenState extends State<LearningScreen> {
   final TextEditingController _dateTimeController = TextEditingController();
   String? selectedCategory;
   String? selectedSubCategory;
+  int? uniqueId;
 
 
   void onCategoryChanged(String category, String subCategory) {
@@ -41,50 +42,18 @@ class _LearningScreenState extends State<LearningScreen> {
 
     if (formKey.currentState!.validate() && _dateTimeController.text!="") {
       formKey.currentState!.save();
-      bool res = await saveMistake(title, description, alertDate,selectedCategory,selectedSubCategory);
-       if(res) {
+      int res = await saveMistake(title, description, alertDate,selectedCategory,selectedSubCategory);
+      uniqueId=res;
+       if(res!=-1) {
          if(!mounted) return;
-         //Confirmation before clearing the form
-         // showDialog(
-         //   context: context,
-         //   builder: (BuildContext context) {
-         //     return AlertDialog(
-         //       backgroundColor: purpleColor,
-         //       contentTextStyle: TextStyle(color: Color(0xFFF7F7F9)),
-         //       title: const Text("Success", style: TextStyle(color: Color(0xFFF7F7F9)),),
-         //       content: const Text("Submitted Successfully! Do you want to add another entry?"),
-         //       actions: [
-         //         TextButton(
-         //           onPressed: ()  {
-         //             setState(() {
-         //               formKey.currentState!.reset();
-         //               _dateTimeController.clear();
-         //               Navigator.pop(context);
-         //             });
-         //           },
-         //           child: const Text("No",style: TextStyle(color: Color(0xFFF7F7F9))),
-         //         ),
-         //         TextButton(
-         //           onPressed: () {
-         //             setState(() {
-         //               formKey.currentState!.reset();
-         //               _dateTimeController.clear();
-         //               Navigator.pop(context);
-         //             });
-         //           },
-         //           child: const Text("Yes",style: TextStyle(color: Color(0xFFF7F7F9)),),
-         //         ),
-         //       ],
-         //     );
-         //   },
-         // );
-
-         //clear form
-
          setState(() {
            formKey.currentState!.reset();
            _dateTimeController.clear();
          });
+         NotiService().scheduleNotifications(
+             title: title!, body: description!,
+             alert:alertDate!,uniqueId: uniqueId!
+         );
 
          MyBar.showSnackBar("Submitted Successfully", context);
        }
@@ -290,10 +259,7 @@ class _LearningScreenState extends State<LearningScreen> {
                               ElevatedButton(
                                 onPressed: (){
                                   submitForm();
-                                  NotiService().scheduleNotifications(
-                                      title: title!, body: description!,
-                                  alert:alertDate!
-                                  );
+
                                 },
                                 style: ElevatedButton.styleFrom(
                                     backgroundColor: purpleColor,

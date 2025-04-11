@@ -75,10 +75,10 @@ Future<bool> logOut() async {
 }
 
 
- Future<bool> saveMistake(title, description,alertDate, selectedCategory, selectedSubCategory) async{
+ Future<int> saveMistake(title, description,alertDate, selectedCategory, selectedSubCategory) async{
   try{
     final User user = await account.get();
-    // print("userId: ${user.$id.toString()} \ntitle:$title\n descp: $description\n alertDate:$alertDate");
+    int uniqueId = DateTime.now().millisecondsSinceEpoch.remainder(100000);
    if(user.$id.isNotEmpty){
      await databases.createDocument(
        databaseId: appwriteDatabaseId,
@@ -91,14 +91,15 @@ Future<bool> logOut() async {
          'alertDate': alertDate.toUtc().toIso8601String(),
          'categoryId': selectedCategory,
          'subCategoryId': selectedSubCategory,
-         'alertOn':true
+         'alertOn':true,
+         'uniqueId':uniqueId.toString()
        },
      );
    }
-   return true;
+   return uniqueId;
   } catch (e){
-    // print("some error occurred $e");
-    return false;
+    print("some error occurred $e");
+    return -1;
   }
 
 }

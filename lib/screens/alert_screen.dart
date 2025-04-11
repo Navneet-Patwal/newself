@@ -206,6 +206,7 @@ class _AlertScreenState extends State<AlertScreen> {
                         alertDate: DateTime.parse(alert.data["alertDate"]).toLocal(),
                         createdAt: DateTime.parse(alert.$createdAt).toLocal(),
                         show:true,
+                        uniqueId: int.parse(alert.data["uniqueId"]),
                       );
                     }
                 );
