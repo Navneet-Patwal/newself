@@ -270,6 +270,23 @@ Future<bool> deleteAlert(String mistakeId) async {
 }
 
 
-
+//update mistake title description
+Future<bool> updateMistake(String id,String title, String description) async{
+  try{
+    await databases.updateDocument(
+      databaseId: appwriteDatabaseId,
+      collectionId: appwriteMistakesCollectionId,
+      documentId: id,
+      data: {
+        'title': title,
+        'description': description,
+      },
+    );
+    return true;
+  } catch (e){
+    print("error occured $e");
+    return false;
+  }
+}
 
 
