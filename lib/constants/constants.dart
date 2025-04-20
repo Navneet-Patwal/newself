@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:url_launcher/url_launcher.dart';
 const String appwriteProjectId = "6790f59100263570c236";
 const String appwriteDatabaseId = "67bbf0c00010f82a30a8";
 const String appwriteAlertCollectionId = "67bbfa14003cc19791c9";
@@ -88,3 +88,38 @@ final Map<String, IconData> categoryIcons = {
   "Ethical & Moral Mistakes": Icons.balance,
   "Learning & Growth Mistakes": Icons.school,
 };
+
+launchMapFromDestinationToDestination(sourceLat, sourceLong, destinationLat, destinationLong) async {
+
+  String mapOptions =
+  [
+    'saddr=$sourceLat,$sourceLong',
+    'daddr=$destinationLat,$destinationLong'
+        'dir_action=navigate'
+  ].join('&');
+
+  final googleMapUrl = 'https://www.google.com/maps?$mapOptions';
+  if(await launchUrl(Uri.parse(googleMapUrl))){
+    await launchUrl(Uri.parse(googleMapUrl));
+  }else{
+    throw "Something went wrong try again!";
+  }
+
+}
+
+void launchMailApp() async {
+  String title = 'Feedback about the Mistakes App';
+  final Uri emailLaunchUri = Uri(
+    scheme: 'mailto',
+    path: 'navneetpatwal8@gmail.com',
+    queryParameters: {
+      'subject': title,
+    },
+  );
+
+  if (await launchUrl(emailLaunchUri)) {
+    await launchUrl(emailLaunchUri, mode: LaunchMode.externalApplication);
+  } else {
+    debugPrint("🚫 Could not launch email client.");
+  }
+}

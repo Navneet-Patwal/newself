@@ -2,7 +2,9 @@ import 'package:appwrite/appwrite.dart';
 import 'package:appwrite/enums.dart';
 import 'package:appwrite/models.dart';
 import 'package:flutter/material.dart';
+import 'package:khud/bottomNavBar/bottom_nav_bar.dart';
 import 'package:khud/constants/constants.dart';
+import 'package:khud/notifications/notification.dart';
 import '../models/snackbar_model.dart';
 
 final Client client = Client()
@@ -289,4 +291,32 @@ Future<bool> updateMistake(String id,String title, String description) async{
   }
 }
 
+
+Future<void> deleteAllData(BuildContext context) async {
+  try {
+
+    final User user = await account.get();
+
+    // Get all documents where userId matches current user's ID
+   DocumentList documents = await databases.listDocuments(
+     databaseId: appwriteDatabaseId,
+      collectionId: appwriteMistakesCollectionId,  // Replace with your collection ID
+      queries: [Query.equal('userId', user.$id)],
+    );
+
+    for (var document in documents.documents) {
+      // Delete each document
+      await databases.deleteDocument(
+        databaseId: appwriteDatabaseId,
+        collectionId: appwriteMistakesCollectionId,
+        documentId: document.$id,
+      );
+    }
+    NotiService().cancelAllNotifications();
+    if(!context.mounted) return;
+   Navigator.pushReplacement(context, MaterialPageRoute(builder: (c)=> BottomNavBar()));
+  } catch (e) {
+    SnackBar(content:Text("Error in deleting data"));
+  }
+}
 

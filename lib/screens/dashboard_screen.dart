@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:appwrite/appwrite.dart';
 import 'package:khud/appwrite/auth_api.dart';
 import 'package:khud/constants/constants.dart';
+import 'package:khud/screens/profile_screen.dart';
 import '../charts/mistakes_bar_chart.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -67,19 +68,25 @@ class _DashboardScreenState extends State<DashboardScreen> {
           child: Column(
             children: [
               const SizedBox(height: 10),
-              FutureBuilder(
-                future: getCurrentUser(),
-                builder: (context, snapshot) {
-                  return snapshot.hasData && snapshot.data != null
-                      ? ClipOval(
-                    child: Image.memory(
-                      snapshot.data! as Uint8List,
-                      width: 80,
-                      height: 80,
-                    ),
-                  )
-                      : CircularProgressIndicator();
+              InkWell(
+                onTap: (){
+
+                  Navigator.push(context, MaterialPageRoute(builder: (c)=> ProfileScreen()));
                 },
+                child: FutureBuilder(
+                  future: getCurrentUser(),
+                  builder: (context, snapshot) {
+                    return snapshot.hasData && snapshot.data != null
+                        ? ClipOval(
+                      child: Image.memory(
+                        snapshot.data! as Uint8List,
+                        width: 80,
+                        height: 80,
+                      ),
+                    )
+                        : CircularProgressIndicator();
+                  },
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.all(20.0),
